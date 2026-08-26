@@ -1,0 +1,2085 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<title>Детский фотограф · Красноярск — съёмки детей, семьи и ледового спорта</title>
+<meta name="description" content="Детский фотограф в Красноярске: школьные фотографии, детский сад, фигурное катание и хоккей, прогулочные и семейные съёмки. 15+ лет опыта, бывшая фигуристка. Заказать съёмку.">
+<meta property="og:title" content="Детский фотограф · Красноярск">
+<meta property="og:description" content="Школьные фото, детский сад, спорт, прогулки и семейные съёмки в Красноярске. Заказать и скачать альбом.">
+<meta property="og:type" content="website">
+<script src="https://cdn.jsdelivr.net/npm/otpauth@9/dist/otpauth.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Golos+Text:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+  :root{
+    color-scheme:light;
+    --bg:#FCFBF9;        /* чистый тёплый белый */
+    --surface:#FFFFFF;
+    --ink:#262320;       /* насыщенный графит, высокий контраст */
+    --muted:#847B72;
+    --line:#ECE7DF;
+    --ice:#1B9C97;       /* ледниково-бирюзовый — подпись/лёд */
+    --ice-deep:#137672;
+    --ice-tint:#EAF5F3;
+    --warm:#EF9E7F;      /* мягкий абрикос — тепло/дети */
+    --warm-tint:#FBEEE6;
+    --shadow:0 18px 50px -24px rgba(42,38,34,.35);
+    --shadow-sm:0 8px 24px -14px rgba(42,38,34,.3);
+    --r:18px; --r-lg:28px;
+    --font-display:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    --font-body:'Golos Text',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    --font-hand:'Caveat',cursive;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    font-family:var(--font-body);color:var(--ink);background:var(--bg);
+    line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+    -webkit-tap-highlight-color:transparent;
+  }
+  body.no-scroll{overflow-y:hidden;height:100%}
+  h1,h2,h3,h4,.display{font-family:var(--font-display);font-weight:800;line-height:1.06;letter-spacing:-.02em;overflow-wrap:break-word}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  ::selection{background:var(--ice);color:#fff}
+  :focus-visible{outline:2.5px solid var(--ice);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 max(22px, env(safe-area-inset-left)) 0 max(22px, env(safe-area-inset-right))}
+  .eyebrow{font-family:var(--font-display);font-weight:700;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ice-deep);display:inline-flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:24px;height:2px;background:var(--ice);border-radius:2px;flex:0 0 auto}
+  .center .eyebrow{justify-content:center}
+  .hand{font-family:var(--font-hand);font-weight:600;color:var(--warm);font-size:1.55em;line-height:1}
+
+  /* ---------- buttons ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;
+    font-family:var(--font-display);font-weight:700;font-size:.95rem;
+    padding:.85em 1.4em;border-radius:999px;cursor:pointer;border:1.5px solid transparent;
+    transition:transform .18s ease, background .18s ease, box-shadow .18s ease, color .18s;
+    min-height:46px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--ice);color:#fff;box-shadow:var(--shadow-sm)}
+  .btn-primary:hover{background:var(--ice-deep)}
+  .btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--ink);background:var(--surface)}
+  .btn-warm{background:var(--warm);color:#4a2417}
+  .btn-warm:hover{filter:brightness(1.04)}
+  @media (prefers-reduced-motion:reduce){.btn:hover{transform:none}}
+
+  /* ---------- header ---------- */
+  header{position:sticky;top:0;z-index:60;background:rgba(252,251,249,.82);
+    backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .3s, box-shadow .3s}
+  header.scrolled{border-color:var(--line);box-shadow:0 6px 24px -20px rgba(42,38,34,.5)}
+  .nav{display:flex;align-items:center;gap:16px;height:72px}
+  .brand{display:flex;align-items:center;gap:11px;margin-right:auto;font-family:var(--font-display);font-weight:800;letter-spacing:-.01em;flex:0 0 auto}
+  .brand .mark{width:38px;height:38px;flex:0 0 auto}
+  .brand small{display:block;font-family:var(--font-body);font-weight:500;font-size:.65rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-top:2px;white-space:nowrap}
+  .brand b{font-size:1.02rem;white-space:nowrap}
+  .navlinks{display:flex;gap:16px;align-items:center;flex:0 1 auto}
+  .navlinks a{font-weight:500;font-size:.88rem;color:var(--ink);opacity:.82;transition:opacity .15s;white-space:nowrap}
+  .navlinks a:hover{opacity:1}
+  .navtools{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+  .icon-btn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);background:var(--surface);transition:.18s}
+  .icon-btn:hover{border-color:var(--ice);color:var(--ice-deep);transform:translateY(-2px)}
+  .icon-btn svg{width:20px;height:20px}
+  .burger{display:none;width:46px;height:46px;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;cursor:pointer;flex-direction:column;gap:5px;align-items:center;justify-content:center}
+  .burger span{width:20px;height:2px;background:var(--ink);border-radius:2px;transition:.25s}
+  .burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .burger.open span:nth-child(2){opacity:0}
+  .burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;padding:64px 0 40px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+  /* --- Hero typography: чёткая иерархия имя > девиз > факты --- */
+  .hero-name{
+    font-family:var(--font-display);font-weight:800;
+    font-size:clamp(3rem,7.5vw,5.8rem);  /* самый крупный элемент */
+    line-height:.95;letter-spacing:-.03em;
+    color:var(--ink);text-transform:uppercase;
+    margin:.2em 0 .55em;overflow-wrap:break-word;
+  }
+  .hero-tagline{
+    font-family:var(--font-display);font-weight:600;
+    font-size:clamp(1.05rem,2.2vw,1.35rem); /* ~25% от имени */
+    line-height:1.35;color:#4d453e;
+    margin:0 0 1.8rem;
+  }
+  .hero-facts{
+    display:flex;align-items:center;gap:0;
+    margin-bottom:1.8rem;flex-wrap:wrap;gap:4px 0;
+  }
+  .hf{display:flex;flex-direction:column;padding:0 20px 0 0}
+  .hf:first-child{padding-left:0}
+  .hf strong{
+    font-family:var(--font-display);font-weight:800;
+    font-size:1.35rem;color:var(--ink);line-height:1;
+  }
+  .hf span{font-size:.78rem;color:var(--muted);margin-top:3px;white-space:nowrap}
+  .hf-div{width:1px;height:36px;background:var(--line);margin:0 20px 0 0;flex:0 0 auto}
+  @media(max-width:560px){
+    .hero-name{font-size:clamp(2.6rem,13vw,4rem)}
+    .hero-tagline{font-size:1rem}
+    .hf strong{font-size:1.15rem}
+    .hf{padding-right:14px}.hf-div{margin-right:14px}
+  }
+  .hero-media{position:relative;aspect-ratio:4/5;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow);background:var(--ice-tint);min-height:280px}
+  .hero-media img{width:100%;height:100%;display:block;object-fit:cover}
+  .hero-badge{position:absolute;left:-14px;bottom:26px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:10px;max-width:80%}
+  .hero-badge .dot{width:38px;height:38px;border-radius:12px;background:var(--ice-tint);display:grid;place-items:center;color:var(--ice-deep);flex:0 0 auto}
+  .hero-badge p{font-size:.82rem;line-height:1.3}
+
+  /* ---------- sections ---------- */
+  section{padding:92px 0}
+  .sec-head{max-width:640px;margin-bottom:46px}
+  .sec-head h2{font-size:clamp(1.7rem,3.6vw,2.55rem);margin:.3em 0 .35em}
+  .sec-head p{color:#5c534b;font-size:1.03rem}
+  .center{margin-left:auto;margin-right:auto;text-align:center}
+
+  /* direction tiles */
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .tile{position:relative;aspect-ratio:3/4;border-radius:var(--r);overflow:hidden;cursor:pointer;
+    box-shadow:var(--shadow-sm);transition:transform .25s, box-shadow .25s}
+  .tile:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .tile img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .tile:hover img{transform:scale(1.05)}
+  .tile .cap{position:absolute;inset:auto 0 0 0;padding:16px;background:linear-gradient(transparent, rgba(30,26,22,.78));color:#fff}
+  .tile .cap b{font-family:var(--font-display);font-weight:700;font-size:1.05rem;display:block}
+  .tile .cap span{font-size:.8rem;opacity:.85}
+  @media (prefers-reduced-motion:reduce){.tile:hover{transform:none}.tile:hover img{transform:none}}
+
+  /* portfolio */
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+  .chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:.5em 1.1em;min-height:40px;display:inline-flex;align-items:center;
+    font-family:var(--font-display);font-weight:600;font-size:.88rem;cursor:pointer;transition:.16s}
+  .chip:hover{border-color:var(--ice)}
+  .chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .masonry{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .masonry .ph{width:100%;aspect-ratio:1;margin:0;border-radius:14px;overflow:hidden;cursor:zoom-in;
+    box-shadow:var(--shadow-sm);transition:transform .25s, box-shadow .25s}
+  .masonry .ph:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+  .masonry .ph img{width:100%;height:100%;object-fit:cover;transition:filter .3s}
+  .masonry .ph:hover img{filter:brightness(.9)}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:center}
+  .about-media{aspect-ratio:4/5;min-height:260px;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow);background:var(--ice-tint)}
+  .about-media img{width:100%;height:100%;display:block;object-fit:cover}
+  .about-copy h2{font-size:clamp(1.7rem,3.6vw,2.5rem);margin-bottom:.5em}
+  .about-copy p{margin-bottom:1em;color:#4d453e;font-size:1.05rem}
+  .about-copy .sign{margin-top:8px}
+
+  /* prices */
+  .price-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-bottom:24px}
+  .price-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:30px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+  .price-card.feature{background:linear-gradient(160deg,var(--ice-tint),#fff);border-color:#cfe9e6}
+  .price-card .k{font-family:var(--font-display);font-weight:700;font-size:1.2rem}
+  .price-card .amount{font-family:var(--font-display);font-weight:800;font-size:2.4rem;margin:.15em 0;color:var(--ice-deep)}
+  .price-card ul{list-style:none;margin:12px 0 22px;display:flex;flex-direction:column;gap:9px}
+  .price-card li{display:flex;gap:9px;font-size:.94rem;color:#4d453e}
+  .price-card li svg{flex:0 0 auto;color:var(--ice);margin-top:3px}
+  .price-card .btn{margin-top:auto}
+  .packages{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .pkg{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+  .pkg b{font-family:var(--font-display);display:block;margin-bottom:4px}
+  .pkg span{font-size:.85rem;color:var(--muted)}
+
+  /* reviews */
+  .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px}
+  .rev{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow-sm)}
+  .rev .stars{color:var(--warm);letter-spacing:2px;font-size:1rem;margin-bottom:8px}
+  .rev p{font-size:.96rem;color:#4d453e;margin-bottom:14px}
+  .rev .who{font-family:var(--font-display);font-weight:700;font-size:.92rem}
+  .rev .who span{display:block;font-family:var(--font-body);font-weight:400;font-size:.8rem;color:var(--muted)}
+  .form-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;box-shadow:var(--shadow-sm)}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:.85rem;font-weight:600;margin-bottom:6px;color:#4d453e}
+  .field input,.field textarea,.field select{width:100%;padding:.7em .9em;border:1.5px solid var(--line);border-radius:12px;
+    font-family:var(--font-body);font-size:16px;background:var(--surface);color:var(--ink);transition:border-color .15s}
+  .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--ice)}
+  .field textarea{resize:vertical;min-height:96px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .starpick{display:flex;gap:4px;font-size:1.5rem;color:var(--line);cursor:pointer}
+  .starpick span{transition:.12s}
+  .starpick span.on,.starpick span:hover{color:var(--warm)}
+  .note{font-size:.8rem;color:var(--muted);margin-top:8px}
+
+  /* faq */
+  .faq{max-width:780px;margin:0 auto}
+  .qa{border-bottom:1px solid var(--line)}
+  .qa button{width:100%;text-align:left;background:none;border:none;cursor:pointer;padding:20px 0;
+    display:flex;justify-content:space-between;gap:16px;align-items:center;font-family:var(--font-display);font-weight:700;font-size:1.05rem;color:var(--ink)}
+  .qa .ans{max-height:0;overflow:hidden;transition:max-height .3s ease;color:#4d453e}
+  .qa .ans p{padding-bottom:20px}
+  .qa .plus{flex:0 0 auto;width:26px;height:26px;position:relative;transition:transform .3s}
+  .qa .plus::before,.qa .plus::after{content:"";position:absolute;background:var(--ice);border-radius:2px}
+  .qa .plus::before{left:50%;top:4px;width:2px;height:18px;transform:translateX(-50%)}
+  .qa .plus::after{top:50%;left:4px;height:2px;width:18px;transform:translateY(-50%)}
+  .qa.open .plus{transform:rotate(45deg)}
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .contact-side h3{font-size:1.5rem;margin-bottom:14px}
+  .contact-side .line{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+  .contact-side .line .ci{width:40px;height:40px;border-radius:11px;background:var(--ice-tint);color:var(--ice-deep);display:grid;place-items:center;flex:0 0 auto}
+  .contact-side .line b{font-family:var(--font-display);display:block;font-size:.95rem}
+  .contact-side .line span{font-size:.85rem;color:var(--muted)}
+
+  /* footer */
+  footer{background:#211d19;color:#e9e1d7;padding:56px 0 26px;margin-top:20px}
+  footer .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;margin-bottom:36px}
+  footer h4{font-size:1.15rem;margin-bottom:14px;color:#fff}
+  footer a{color:#c9bfb4;font-size:.92rem;display:block;padding:5px 0;transition:.15s}
+  footer a:hover{color:#fff}
+  footer .muted{color:#8f8579;font-size:.86rem;max-width:34ch;margin-top:10px}
+  .fbottom{border-top:1px solid #3a342e;padding-top:20px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#8f8579;font-size:.82rem}
+  .fbottom a{display:inline;color:#8f8579}
+  .fbottom a:hover{color:#c9bfb4}
+
+  /* ---------- modal ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(28,24,20,.6);backdrop-filter:blur(4px);z-index:100;
+    display:none;align-items:center;justify-content:center;padding:20px}
+  .overlay.show{display:flex}
+  .modal{background:var(--bg);border-radius:var(--r-lg);max-width:960px;width:100%;max-height:90vh;overflow:auto;box-shadow:var(--shadow);position:relative}
+  .modal-head{position:sticky;top:0;background:var(--bg);padding:22px 26px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;z-index:2}
+  .modal-head h3{font-size:1.3rem;margin-right:auto}
+  .modal-body{padding:26px}
+  .x{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;display:grid;place-items:center;flex:0 0 auto}
+  .x:hover{border-color:var(--ink)}
+
+  /* lightbox */
+  .lightbox{position:fixed;inset:0;background:rgba(20,17,14,.94);z-index:120;display:none;align-items:center;justify-content:center}
+  .lightbox.show{display:flex}
+  .lightbox img{max-width:90vw;max-height:82vh;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  .lb-cap{position:absolute;bottom:26px;left:0;right:0;text-align:center;color:#f0e9df;font-size:.95rem}
+  .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:56px;height:56px;border-radius:50%;
+    background:rgba(255,255,255,.12);border:none;color:#fff;cursor:pointer;display:grid;place-items:center;transition:.15s}
+  .lb-nav:hover{background:rgba(255,255,255,.24)}
+  .lb-prev{left:20px}.lb-next{right:20px}
+  .lb-close{position:absolute;top:20px;right:20px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.12);border:none;color:#fff;cursor:pointer;display:grid;place-items:center}
+
+  /* gallery grid inside modal */
+  .gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .gal-item{position:relative;border-radius:12px;overflow:hidden;background:var(--surface)}
+  .gal-item img{width:100%;aspect-ratio:1;object-fit:cover}
+  .gal-item .dl{position:absolute;right:8px;bottom:8px;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.92);border:none;cursor:pointer;display:grid;place-items:center;color:var(--ice-deep);box-shadow:var(--shadow-sm)}
+  .gal-item .dl:hover{background:#fff;color:var(--ink)}
+  .gal-bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:20px;padding:16px;background:var(--ice-tint);border-radius:16px}
+  .gal-bar .grow{margin-right:auto}
+  .gate{max-width:420px;margin:20px auto;text-align:center}
+  .hint{background:var(--warm-tint);border:1px dashed var(--warm);border-radius:12px;padding:10px 14px;font-size:.85rem;color:#7a3f28;margin-top:14px}
+
+  /* admin */
+  .admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+  .admin-tabs button{border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:.55em 1em;
+    font-family:var(--font-display);font-weight:600;font-size:.9rem;cursor:pointer}
+  .admin-tabs button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .admin-pane{display:none}.admin-pane.active{display:block}
+  .adm-list{display:flex;flex-direction:column;gap:10px}
+  .adm-row{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .adm-row img{width:54px;height:54px;border-radius:9px;object-fit:cover;flex:0 0 auto}
+  .adm-row .grow{flex:1;min-width:0}
+  .adm-row input.cap{width:100%;border:1px solid var(--line);border-radius:8px;padding:.45em .6em;font-family:var(--font-body);font-size:16px;background:var(--bg)}
+  .adm-row small{color:var(--muted);font-size:.78rem}
+  .mini{padding:.5em .9em;font-size:.85rem;min-height:38px;border-radius:9px}
+  .danger{color:#b4482f;border-color:#e7c3b8}
+  .danger:hover{background:#fbeee9}
+  .dropzone{border:2px dashed var(--line);border-radius:14px;padding:26px;text-align:center;color:var(--muted);cursor:pointer;transition:.15s;background:var(--surface)}
+  .dropzone.drag{border-color:var(--ice);background:var(--ice-tint);color:var(--ice-deep)}
+  .adm-price{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+  .adm-price label{font-family:var(--font-display);font-weight:600;flex:1}
+  .adm-price input{width:130px;border:1.5px solid var(--line);border-radius:9px;padding:.5em;font-family:var(--font-display);font-weight:700;font-size:16px;text-align:right}
+  .badge{display:inline-block;background:var(--warm-tint);color:#7a3f28;border-radius:999px;padding:.15em .7em;font-size:.75rem;font-weight:600;margin-left:8px}
+
+  /* toast удалён */
+
+  /* cookie banner */
+  .cookie{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:90;
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+    padding:16px 18px;display:none;align-items:center;gap:16px;flex-wrap:wrap;max-width:760px;margin:0 auto}
+  .cookie.show{display:flex}
+  .cookie p{font-size:.9rem;color:#4d453e;flex:1;min-width:220px;margin:0}
+  .cookie a{color:var(--ice-deep);text-decoration:underline}
+  .cookie-btns{display:flex;gap:10px;flex-wrap:wrap}
+  .consent{display:flex;gap:9px;align-items:flex-start;font-size:.86rem;color:#4d453e;margin:2px 0 14px;line-height:1.45}
+  .consent input{width:auto;margin-top:3px;flex:0 0 auto;accent-color:var(--ice)}
+  .consent a{color:var(--ice-deep);text-decoration:underline}
+  .policy h4,.policy-h{font-family:var(--font-display);margin:18px 0 6px;font-size:1.02rem;color:var(--ice-deep)}
+  .policy p,.policy-p{font-size:.92rem;color:#4d453e;margin-bottom:10px;line-height:1.65}
+
+  /* touch: убираем 300мс задержку и залипший hover */
+  a, button, .btn, .tile, .chip, .masonry .ph, .qa button, .icon-btn, .adm-row .btn {
+    touch-action: manipulation;
+  }
+  @media (hover: none) {
+    .btn:hover { transform: none !important; box-shadow: none !important; filter: none !important; }
+    .tile:hover { transform: none !important; box-shadow: var(--shadow-sm) !important; }
+    .tile:hover img { transform: none !important; filter: none !important; }
+    .masonry .ph:hover { transform: none !important; }
+    .masonry .ph:hover img { filter: none !important; }
+    .icon-btn:hover { transform: none; }
+  }
+  .reveal,.reveal.will-animate,.reveal.in{opacity:1!important;transform:none!important;transition:none}
+
+  /* ---------- responsive ---------- */
+  /* планшеты — сворачиваем меню в бургер заранее, чтобы ничего не наезжало */
+  @media (max-width:1200px){
+    .navlinks,.navtools .desk{display:none}
+    .burger{display:flex}
+    .mobile-open{position:fixed;inset:72px 0 0;background:var(--bg);z-index:55;
+      padding:22px max(22px,env(safe-area-inset-left)) calc(22px + env(safe-area-inset-bottom));
+      display:flex;flex-direction:column;gap:2px;overflow:auto}
+    .mobile-open a:not(.btn){padding:15px 2px;font-family:var(--font-display);font-weight:600;font-size:1.12rem;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;color:var(--ink)}
+    .mobile-open .btn{margin-top:12px;width:100%}
+    .mobile-open .msg{color:var(--ice-deep)}
+  }
+  @media (max-width:1000px){
+    .tiles{grid-template-columns:repeat(2,1fr)}
+    .masonry{grid-template-columns:repeat(3,1fr)}
+    .packages{grid-template-columns:repeat(2,1fr)}
+    .rev-grid{grid-template-columns:repeat(2,1fr)}
+    .gal-grid{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (max-width:820px){
+    .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+    .hero-media{max-width:430px;margin:0 auto}
+    .about-media{max-width:400px;margin:0 auto}
+    .price-grid{grid-template-columns:1fr}
+    footer .fgrid{grid-template-columns:1fr;gap:24px}
+    section{padding:72px 0}
+  }
+  @media (max-width:560px){
+    .masonry{grid-template-columns:repeat(2,1fr)}
+    .rev-grid{grid-template-columns:1fr}
+    .packages{grid-template-columns:1fr}
+    .gal-grid{grid-template-columns:repeat(2,1fr)}
+    .row2{grid-template-columns:1fr}
+    section{padding:56px 0}
+    .hero{padding:30px 0 16px}
+    .nav{height:64px}
+    .mobile-open{inset:64px 0 0}
+    .navtools .icon-btn{display:none}         /* чистая шапка: только логотип и бургер */
+    .brand small{display:none}
+    .brand .mark{width:34px;height:34px}
+    .hero-badge{left:10px;right:10px;bottom:10px;max-width:none}
+    .price-card{padding:24px}
+    .form-card{padding:20px}
+    .modal-body{padding:18px}
+    .modal-head{padding:18px 18px}
+    .adm-row{flex-wrap:wrap}
+    .adm-row .grow{flex-basis:100%}
+    .adm-row .btn{flex:1}
+    .lb-nav{width:44px;height:44px}
+    .lb-prev{left:8px}.lb-next{right:8px}
+    .lb-close{top:12px;right:12px}
+    .trust{gap:20px}
+  }
+  /* полное уважение к настройке «уменьшить движение» */
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="На главную">
+      <svg class="mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <rect width="40" height="40" rx="11" fill="#1B9C97"/>
+        <path d="M9 27c5-1 8-6 8-11M17 16c4 3 9 3 14-1M12 30c7 0 13-4 17-11" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".9"/>
+        <circle cx="27.5" cy="13.5" r="2.4" fill="#EF9E7F"/>
+      </svg>
+      <span><b id="brandName">Кристина Якунина</b><small>детский фотограф · Красноярск</small></span>
+    </a>
+    <nav class="navlinks" aria-label="Основная навигация">
+      <a href="#napravleniya">Направления</a>
+      <a href="#portfolio">Портфолио</a>
+      <a href="#prices">Услуги и цены</a>
+      <a href="#about">Обо мне</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <div class="navtools">
+      <button class="btn btn-ghost desk" onclick="openGallery()">Найти свои фото</button>
+      <a class="btn btn-primary desk" href="#contact">Заказать съёмку</a>
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+
+      <!-- 1. EYEBROW — самый маленький, с воздухом снизу -->
+      <span class="eyebrow" style="margin-bottom:1.8rem;display:inline-flex">Детский фотограф · Красноярск</span>
+
+      <!-- 2. ИМЯ — самый большой элемент, якорь всего hero -->
+      <h1 class="hero-name">Якунина<br>Кристина</h1>
+
+      <!-- 3. ДЕВИЗ — средний, подчинённый имени -->
+      <p class="hero-tagline">Снимаю детей —<br>
+        <span style="color:var(--ice-deep)">в студии, на прогулке, на льду</span>
+      </p>
+
+      <!-- 4. ФАКТЫ — все одного размера и веса -->
+      <div class="hero-facts">
+        <div class="hf"><strong>15+</strong><span>лет за камерой</span></div>
+        <div class="hf-div"></div>
+        <div class="hf"><strong>3</strong><span>своих детей</span></div>
+        <div class="hf-div"></div>
+        <div class="hf"><strong>лёд</strong><span>фигурка и хоккей</span></div>
+      </div>
+
+      <!-- 5. CTA -->
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#contact">Заказать съёмку</a>
+        <button class="btn btn-ghost" onclick="openGallery()">Найти свои фото</button>
+      </div>
+
+    </div>
+    <div class="hero-media">
+      <img id="heroImg" alt="Пример работы детского фотографа Кристины Якуниной" fetchpriority="high">
+      <div class="hero-badge">
+        <div class="dot"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2l2.4 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.6-.5z"/></svg></div>
+        <p><b>Ловлю решающий кадр</b><br>там, где другие промахиваются</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ НАПРАВЛЕНИЯ ============ -->
+<section id="napravleniya">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Направления</span>
+      <h2>Четыре формата съёмки</h2>
+      <p>Выберите направление — покажу работы и расскажу, как проходит съёмка.</p>
+    </div>
+    <div class="tiles reveal" id="tiles"></div>
+  </div>
+</section>
+
+<!-- ============ ПОРТФОЛИО ============ -->
+<section id="portfolio">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Портфолио</span>
+      <h2>Лучшие кадры</h2>
+      <p>Нажмите на фото, чтобы открыть в полном размере.</p>
+    </div>
+    <div class="filters reveal" id="filters"></div>
+    <div class="masonry" id="masonry"></div>
+  </div>
+</section>
+
+<!-- ============ ОБО МНЕ ============ -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-media reveal"><img id="aboutImg" alt="Фотограф Кристина Якунина" loading="lazy"></div>
+    <div class="about-copy reveal">
+      <span class="eyebrow">Обо мне</span>
+      <h2>Знаю эту работу изнутри</h2>
+      <p>Я снимаю детей больше 15 лет и понимаю их не только как фотограф, но и как мама троих своих. Мне не нужно долго «настраиваться» на ребёнка: я вижу кадр раньше, чем он случится, и беру его.</p>
+      <p>Лёд — моя стихия. Я сама занималась фигурным катанием, поэтому на катке работаю уверенно: читаю движение, ловлю пик прыжка, не теряю фокус на скорости. Фигурное катание, хоккей, тренировки, выступления — мои любимые темы.</p>
+      <p>Моё направление — дети: детские и семейные съёмки, прогулки, детский спорт. Живые эмоции, редкие кадры, результат, за который не стыдно.</p>
+      <p class="sign"><span class="hand">Давайте снимем вашего ребёнка так, как он есть</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ УСЛУГИ И ЦЕНЫ ============ -->
+<section id="prices">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Услуги и цены</span>
+      <h2>Прозрачная стоимость</h2>
+      <p>Никаких «зависит от факторов». Базовая ставка и альбом — сразу на сайте.</p>
+    </div>
+    <div class="price-grid reveal" id="priceGrid"></div>
+    <div class="packages reveal" id="packages"></div>
+  </div>
+</section>
+
+<!-- ============ ОТЗЫВЫ ============ -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Отзывы</span>
+      <h2>Что говорят родители</h2>
+      <p>Публикуются после проверки. Оставьте свой — он появится на сайте после модерации.</p>
+    </div>
+    <div class="rev-grid reveal" id="revGrid"></div>
+    <div class="form-card reveal" style="max-width:640px">
+      <h3 style="font-family:var(--font-display);font-size:1.2rem;margin-bottom:16px">Оставить отзыв</h3>
+      <div class="row2">
+        <div class="field"><label for="rvName">Ваше имя</label><input id="rvName" placeholder="Например, Мария"></div>
+        <div class="field"><label>Оценка</label><div class="starpick" id="starpick"><span data-v="1">★</span><span data-v="2">★</span><span data-v="3">★</span><span data-v="4">★</span><span data-v="5">★</span></div></div>
+      </div>
+      <div class="field"><label for="rvText">Отзыв</label><textarea id="rvText" placeholder="Расскажите, как прошла съёмка"></textarea></div>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-size:.84rem;color:#4d453e;margin-bottom:14px">
+        <input type="checkbox" id="rvSpam" style="width:auto;margin-top:3px"> Я не робот (проверка от спама)
+      </label>
+      <button class="btn btn-primary" onclick="submitReview()">Отправить на модерацию</button>
+      <p class="note" id="revNote">Отзыв не публикуется сразу: сначала его одобряет фотограф. Так на сайте остаются только реальные отзывы.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head center reveal" style="margin-left:auto;margin-right:auto">
+      <span class="eyebrow">Остались вопросы?</span>
+      <h2>Частые вопросы</h2>
+    </div>
+    <div class="faq reveal" id="faqList"></div>
+  </div>
+</section>
+
+<!-- ============ КОНТАКТЫ ============ -->
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-side reveal">
+      <span class="eyebrow">Контакты</span>
+      <h3 style="margin-top:.3em">Давайте договоримся о съёмке</h3>
+      <p style="color:#5c534b;margin-bottom:18px">Ответьте на пару вопросов в форме — или позвоните / напишите на почту, так быстрее.</p>
+      <a class="line" href="tel:+79831438884">
+        <span class="ci"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M6.6 10.8a15.5 15.5 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.3 1z"/></svg></span>
+        <span><b>Телефон</b><span>+7 (983) 143-88-84</span></span>
+      </a>
+      <a class="line" href="mailto:mir.yakunin@gmail.com">
+        <span class="ci"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg></span>
+        <span><b>Электронная почта</b><span>mir.yakunin@gmail.com</span></span>
+      </a>
+      <div class="line">
+        <span class="ci"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z"/></svg></span>
+        <span><b>Красноярск</b><span>съёмки по городу и краю</span></span>
+      </div>
+    </div>
+    <div class="form-card reveal">
+      <div class="row2">
+        <div class="field"><label for="cName">Имя</label><input id="cName" placeholder="Как к вам обращаться"></div>
+        <div class="field"><label for="cContact">Телефон или e-mail</label><input id="cContact" placeholder="+7 … или почта"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="cDir">Направление</label>
+          <select id="cDir"><option>Школьная съёмка</option><option>Детский сад</option><option>Фигурное катание</option><option>Хоккей</option><option>Прогулочная съёмка</option><option>Family look</option></select>
+        </div>
+        <div class="field"><label for="cDate">Желаемая дата</label><input id="cDate" type="date"></div>
+      </div>
+      <div class="field"><label for="cMsg">Сообщение</label><textarea id="cMsg" placeholder="Пара слов о съёмке: возраст ребёнка, повод, пожелания"></textarea></div>
+      <label class="consent"><input type="checkbox" id="cAgree"> Я ознакомлен(а) и согласен(на) с <a href="javascript:void(0)" onclick="showPrivacy()">политикой обработки персональных данных</a></label>
+      <button class="btn btn-primary" onclick="submitLead()">Отправить заявку</button>
+      <p class="note" id="leadNote">Заявка придёт фотографу на почту. Обычно отвечаю в течение дня.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <h4 id="footName">Кристина Якунина</h4>
+        <p class="muted">Детский и спортивный фотограф в Красноярске. Съёмки в детском саду, на льду, на прогулке и семейные фотосессии.</p>
+      </div>
+      <div>
+        <h4>Разделы</h4>
+        <a href="#napravleniya">Направления</a>
+        <a href="#portfolio">Портфолио</a>
+        <a href="#prices">Услуги и цены</a>
+        <a href="#reviews">Отзывы</a>
+      </div>
+      <div>
+        <h4>Связь</h4>
+        <a href="tel:+79831438884">+7 (983) 143-88-84</a>
+        <a href="mailto:mir.yakunin@gmail.com">mir.yakunin@gmail.com</a>
+        <a href="javascript:void(0)" onclick="openGallery()">Найти свои фото</a>
+        <a href="#contact">Заказать съёмку</a>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span>© <span id="year"></span> <span id="footName2">Кристина Якунина</span>. Все права на фотографии защищены.</span>
+      <span><a href="javascript:void(0)" onclick="showPrivacy();return false">Политика обработки персональных данных</a> · <a href="javascript:void(0)" onclick="openAdmin()">Вход для фотографа</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lightbox" id="lightbox" aria-modal="true" role="dialog">
+  <button class="lb-close" onclick="closeLightbox()" aria-label="Закрыть">✕</button>
+  <button class="lb-nav lb-prev" onclick="lbStep(-1)" aria-label="Предыдущее">‹</button>
+  <img id="lbImg" alt="">
+  <button class="lb-nav lb-next" onclick="lbStep(1)" aria-label="Следующее">›</button>
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<!-- ============ CLIENT GALLERY MODAL ============ -->
+<div class="overlay" id="galOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Галерея съёмки</h3>
+      <button class="x" onclick="closeOverlay('galOverlay')" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="modal-body" id="galBody"></div>
+  </div>
+</div>
+
+<!-- ============ ADMIN MODAL ============ -->
+<div class="overlay" id="admOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Админ-панель фотографа</h3>
+      <button class="x" onclick="closeOverlay('admOverlay')" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="modal-body" id="admBody"></div>
+  </div>
+</div>
+
+<!-- toast удалён -->
+
+<!-- ============ COOKIE BANNER ============ -->
+<div class="cookie" id="cookie" role="dialog" aria-label="Согласие на использование файлов cookie">
+  <p>Мы используем файлы cookie, чтобы сайт работал корректно и удобно. Продолжая пользоваться сайтом, вы соглашаетесь с этим. Подробнее — в <a href="javascript:void(0)" onclick="showPrivacy()">политике конфиденциальности</a>.</p>
+  <div class="cookie-btns">
+    <button class="btn btn-ghost mini" onclick="setCookieConsent('necessary')">Только необходимые</button>
+    <button class="btn btn-primary mini" onclick="setCookieConsent('all')">Принять все</button>
+  </div>
+</div>
+
+<!-- ============ PRIVACY MODAL ============ -->
+<div class="overlay" id="privacyOverlay">
+  <div class="modal" style="max-width:720px">
+    <div class="modal-head">
+      <h3>Политика и Согласие на обработку персональных данных</h3>
+      <button class="x" onclick="closeOverlay('privacyOverlay')" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="modal-body policy">
+      <p><em>Ниже — образец документа. Перед публикацией сайта замените его на согласованный с юристом текст и укажите реальные реквизиты (ФИО/ИП, ИНН, адрес, контакты).</em></p>
+      <div id="policyDoc"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)">
+        <button class="btn btn-primary mini" onclick="downloadPolicy()">⬇ Политика (HTML)</button>
+        <button class="btn btn-primary mini" onclick="downloadConsent()">⬇ Согласие (HTML)</button>
+        <button class="btn btn-ghost mini" onclick="printPolicy()">Открыть для печати / PDF</button>
+        <button class="btn btn-ghost mini" onclick="closeOverlay('privacyOverlay')">Закрыть</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   ДАННЫЕ (в реальном сайте — база + админ-панель + сервер)
+   ========================================================= */
+const PHOTOGRAPHER = "Кристина Якунина";
+document.getElementById('brandName').textContent = PHOTOGRAPHER;
+['footName','footName2'].forEach(id=>document.getElementById(id).textContent = PHOTOGRAPHER);
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* =========================================================
+   EMAILJS — отправка заявок на почту
+   Инструкция по настройке в 5 шагов (см. ниже в коде).
+   =========================================================
+   ШАГ 1. Зарегистрируйтесь на https://www.emailjs.com (бесплатный план: 200 писем/мес)
+   ШАГ 2. Добавьте Email Service: Account → Email Services → Add New Service → выберите Gmail → войдите в аккаунт mir.yakunin@gmail.com и подтвердите доступ
+   ШАГ 3. Создайте шаблон: Email Templates → Create New Template
+           Вставьте в тело письма:
+           Имя: {{from_name}}
+           Контакт: {{from_contact}}
+           Направление: {{direction}}
+           Дата: {{date}}
+           Сообщение: {{message}}
+           Дата заявки: {{sent_at}}
+   ШАГ 4. Скопируйте три кода и вставьте ниже вместо ВАШИ_...:
+           - Public Key: Account → General → Public Key
+           - Service ID: Email Services → ваш сервис → Service ID
+           - Template ID: Email Templates → ваш шаблон → Template ID
+   ШАГ 5. Сохраните файл — заявки пойдут на почту.
+   ========================================================= */
+const EJS = {
+  publicKey:  'mi-6I94qmEdmiUQqs',
+  serviceId:  'service_dfhnm5o',
+  templateId: 'template_uorz3sv',
+  ready: false
+};
+(function initEmailJS(){
+  if(typeof emailjs === 'undefined') return;
+  try{ emailjs.init({ publicKey: EJS.publicKey }); EJS.ready = true; }catch(e){}
+})();
+
+/* Многоуровневое хранилище: localStorage + среда предпросмотра. */
+const KV = {
+  async get(k){
+    try{ const v=localStorage.getItem(k); if(v!=null) return v; }catch(e){}
+    try{ if(window.storage){ const r=await window.storage.get(k); if(r&&r.value!=null) return r.value; } }catch(e){}
+    return null;
+  },
+  async set(k,v){
+    let ok=false;
+    try{ localStorage.setItem(k,v); ok=true; }catch(e){}
+    try{ if(window.storage){ await window.storage.set(k,v); ok=true; } }catch(e){}
+    return ok;
+  },
+  async del(k){
+    try{ localStorage.removeItem(k); }catch(e){}
+    try{ if(window.storage){ await window.storage.delete(k); } }catch(e){}
+  }
+};
+// можем ли вообще сохранять
+let CAN_SAVE=false;
+try{ localStorage.setItem('__t','1'); localStorage.removeItem('__t'); CAN_SAVE=true; }catch(e){ CAN_SAVE=!!window.storage; }
+
+const K_META='photog_meta_v3';
+const imgKey=id=>'photo_img_'+id;
+
+async function saveImage(p){
+  if(!p.src) return;
+  const ok = await KV.set(imgKey(p.id), p.src);
+  if(!ok) console.warn('Фото не сохранено (возможно, слишком большой файл):', p.id);
+  return ok;
+}
+async function loadState(){
+  try{
+    const raw=await KV.get(K_META); if(!raw) return;
+    let s; try{ s=JSON.parse(raw); }catch(e){ return; }
+    if(s.prices)PRICES=s.prices; if(s.reviews)REVIEWS=s.reviews;
+    if(s.pending)PENDING=s.pending; if(s.leads)LEADS=s.leads;
+    if(Array.isArray(s.photos)){
+      const out=[];
+      for(const m of s.photos){
+        const rec={cat:m.cat,cap:m.cap,id:m.id,tone:m.tone||m.cat};
+        if(m.up){ try{ const src=await KV.get(imgKey(m.id)); if(src) rec.src=src; }catch(e){} }
+        out.push(rec);
+      }
+      PHOTOS=out;
+    }
+  }catch(e){ console.warn('loadState error:', e); }
+}
+let saveT;
+function saveState(){
+  clearTimeout(saveT);
+  saveT=setTimeout(async()=>{
+    const photosMeta=PHOTOS.map(p=>({cat:p.cat,cap:p.cap,id:p.id,tone:p.tone||p.cat,up:!!p.src}));
+    const ok=await KV.set(K_META, JSON.stringify({prices:PRICES,reviews:REVIEWS,pending:PENDING,leads:LEADS,photos:photosMeta}));
+    // обновляем счётчик в админке если открыта
+    const si=document.getElementById('saveIndicator');
+    if(si) si.textContent = ok ? '✓ Сохранено' : '⚠ Не сохранено (переполнен лимит — удалите часть фото)';
+    if(si) si.style.color = ok ? 'var(--ice-deep)' : '#b4482f';
+  },250);
+}
+// чтение через FileReader; сжатие до 900px и 70% качества, чтобы гарантированно влезть в localStorage
+function compressImage(file, max=900, q=0.7){
+  return new Promise(res=>{
+    const reader=new FileReader();
+    reader.onerror=()=>res(null);
+    reader.onload=()=>{
+      const dataURL=reader.result;
+      const img=new Image();
+      img.onload=()=>{
+        try{
+          let w=img.width,h=img.height; const sc=Math.min(1,max/Math.max(w,h));
+          w=Math.max(1,Math.round(w*sc)); h=Math.max(1,Math.round(h*sc));
+          const c=document.createElement('canvas'); c.width=w; c.height=h;
+          const ctx=c.getContext('2d');
+          ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,w,h);   // фон для прозрачных PNG
+          ctx.drawImage(img,0,0,w,h);
+          const out=c.toDataURL('image/jpeg',q);
+          res(out && out.length>32 ? out : dataURL);        // не вышло сжать — оригинал
+        }catch(e){ res(dataURL); }                          // canvas недоступен — оригинал
+      };
+      img.onerror=()=>res(null);                            // браузер не может показать этот формат
+      img.src=dataURL;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+const CATS = [
+  {id:'school', title:'Школьные фотографии', sub:'1 сентября · выпускной · будни', tone:'mix'},
+  {id:'sad',    title:'Детский сад',          sub:'группы, будни, утренники',       tone:'warm'},
+  {id:'sport',  title:'Детский спорт',        sub:'фигурное катание · хоккей',      tone:'ice'},
+  {id:'walk',   title:'Прогулочная съёмка',   sub:'улица, естественный свет',       tone:'mix'},
+  {id:'family', title:'Family look',           sub:'семья в единых образах',         tone:'warm'},
+];
+
+/* Фотографические плейсхолдеры-сцены по направлениям (без людей/детей).
+   Рисуются в файле, выглядят как реальные снимки; фотограф заменит своими через админку. */
+// ph() — единый генератор плейсхолдеров через canvas (JPEG).
+// Работает гарантированно на iOS Safari, Android, всех браузерах.
+// SVG data URL убран — iOS Safari его не отображает в <img>.
+const PH_CACHE = {};
+function rnd(seed){ let x=Math.sin(seed*997.13)*43758.5; return x-Math.floor(x); }
+function ph(kind, i=1, w=800, h=1000){
+  const key=`${kind}_${i}_${w}_${h}`;
+  if(PH_CACHE[key]) return PH_CACHE[key];
+  const palettes={
+    sport:['#dff0f2','#9cc9d6','#4a86a3'],
+    ice:  ['#e3f1f0','#a9d3d0','#3f8f92'],
+    walk: ['#f7ead3','#e9b587','#c07a49'],
+    sad:  ['#fce8d8','#f4c39d','#ec9f78'],
+    family:['#fbe7dc','#f0bfa6','#d98f75'],
+    warm: ['#fbe6d6','#f2b98f','#e79470'],
+    mix:  ['#f4ead9','#d9c3ab','#7fb0ad'],
+  };
+  const p = palettes[kind] || palettes.mix;
+  const s = (typeof i==='number'?i:parseInt(i)||1);
+  const r = n=>rnd(s*13.7+n);
+  try{
+    const c=document.createElement('canvas'); c.width=w; c.height=h;
+    const ctx=c.getContext('2d');
+    // основной градиент
+    const g=ctx.createLinearGradient(0,0,w*0.7,h);
+    g.addColorStop(0,p[0]); g.addColorStop(0.5,p[1]); g.addColorStop(1,p[2]);
+    ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
+    // мягкий блик (меняется по seed)
+    const bx=w*(0.28+r(1)*0.44), by=h*(0.20+r(2)*0.35);
+    const rg=ctx.createRadialGradient(bx,by,0,bx,by,w*0.7);
+    rg.addColorStop(0,'rgba(255,255,255,0.28)'); rg.addColorStop(1,'rgba(255,255,255,0)');
+    ctx.fillStyle=rg; ctx.fillRect(0,0,w,h);
+    const url=c.toDataURL('image/jpeg',0.72);
+    PH_CACHE[key]=url; return url;
+  }catch(e){
+    // canvas недоступен — возвращаем пустую строку, контейнер покажет фон
+    PH_CACHE[key]=''; return '';
+  }
+}
+// phCanvas — псевдоним ph для совместимости с существующими вызовами
+function phCanvas(kind,w=640,h=800){ return ph(kind,2,w,h); }
+
+const heroEl = document.getElementById('heroImg');
+const heroSrc = phCanvas('mix', 640, 800);
+if(heroSrc) heroEl.src = heroSrc;
+else heroEl.style.display='none'; // если canvas не работает — скрываем, фон контейнера уже задан
+const aboutEl=document.getElementById('aboutImg');
+const aboutSrc=phCanvas('ice',440,550);
+if(aboutSrc) aboutEl.src=aboutSrc; else aboutEl.style.display='none';
+
+/* Портфолио: у каждого направления несколько кадров */
+let PHOTOS = [];
+CATS.forEach(c=>{ for(let i=1;i<=6;i++) PHOTOS.push({cat:c.id, tone:c.tone, cap:c.title+' — кадр '+i, id:c.id+i}); });
+
+/* Цены (правятся из админки) */
+let PRICES = {
+  hour:3500, album:6500,
+  packages:[
+    {b:'Школьная съёмка', s:'1 сентября, выпускной, будни'},
+    {b:'Детская съёмка', s:'студия или улица'},
+    {b:'Прогулочная', s:'на свежем воздухе'},
+    {b:'Family look', s:'вся семья в кадре'},
+    {b:'Спортивная', s:'фигурка / хоккей'},
+  ]
+};
+
+/* Отзывы: одобренные (видны) + на модерации (видны только в админке) */
+let REVIEWS = [
+  {name:'Мария, мама Софии', stars:5, text:'Дочка занимается фигурным катанием — наконец-то нашли фотографа, который снимает лёд без смазанных кадров. Эмоции живые, прыжки в фокусе.'},
+  {name:'Ольга', stars:5, text:'Снимали семейную прогулку. С двумя малышами это обычно хаос, но всё прошло легко и весело. Фотографии тёплые, настоящие.'},
+  {name:'Детский сад «Розовая башня»', stars:5, text:'Приезжала на выпускной группы. Успела всех, никого не забыла, родители в восторге. Договоримся снова.'},
+];
+let PENDING = [
+  {name:'Екатерина', stars:5, text:'Спасибо за съёмку сына на хоккее! Буду рекомендовать.'},
+];
+let LEADS = [];
+
+/* =========================================================
+   РЕНДЕР ПУБЛИЧНОЙ ЧАСТИ
+   ========================================================= */
+function renderTiles(){
+  document.getElementById('tiles').innerHTML = CATS.map(c=>{
+    const up = PHOTOS.find(p=>p.cat===c.id && p.src);   // последнее загруженное фото направления
+    const cover = up ? up.src : ph(c.id,2,600,800);
+    return `
+    <div class="tile" onclick="filterTo('${c.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')filterTo('${c.id}')">
+      <img src="${cover}" alt="${c.title} — пример съёмки">
+      <div class="cap"><b>${c.title}</b><span>${c.sub}</span></div>
+    </div>`;
+  }).join('');
+}
+function renderFilters(){
+  const all = [{id:'all',title:'Все работы'}].concat(CATS);
+  document.getElementById('filters').innerHTML = all.map(c=>
+    `<button class="chip ${c.id==='all'?'active':''}" data-f="${c.id}" onclick="applyFilter('${c.id}')">${c.title}</button>`).join('');
+}
+let curFilter='all';
+function renderMasonry(){
+  const list = PHOTOS.filter(p=>curFilter==='all'||p.cat===curFilter);
+  document.getElementById('masonry').innerHTML = list.map((p)=>{
+    const gi = PHOTOS.indexOf(p);
+    return `<figure class="ph" onclick="openLightbox(${gi})"><img src="${p.src||ph(p.cat,(p.id.match(/\d+/)||[1])[0])}" alt="${p.cap}" loading="lazy"></figure>`;
+  }).join('');
+}
+function applyFilter(f){
+  curFilter=f;
+  document.querySelectorAll('#filters .chip').forEach(ch=>ch.classList.toggle('active',ch.dataset.f===f));
+  renderMasonry();
+}
+function filterTo(id){
+  applyFilter(id);
+  document.getElementById('portfolio').scrollIntoView({behavior:'smooth'});
+}
+function renderPrices(){
+  document.getElementById('priceGrid').innerHTML = `
+    <div class="price-card feature">
+      <span class="k">Час съёмки</span>
+      <span class="amount">${PRICES.hour.toLocaleString('ru-RU')} ₽</span>
+      <ul>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l6 6L20 6"/></svg>Работа фотографа на локации</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l6 6L20 6"/></svg>Обработанные кадры в галерее</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l6 6L20 6"/></svg>Скачивание по одному и альбомом</li>
+      </ul>
+      <a class="btn btn-primary" href="#contact" onclick="closeOverlay('galOverlay')">Забронировать</a>
+    </div>
+    <div class="price-card">
+      <span class="k">Фотоальбом</span>
+      <span class="amount">${PRICES.album.toLocaleString('ru-RU')} ₽</span>
+      <ul>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l6 6L20 6"/></svg>Печатный альбом со съёмки</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l6 6L20 6"/></svg>Вёрстка и подбор лучших кадров</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l6 6L20 6"/></svg>Памятная вещь, а не файлы в телефоне</li>
+      </ul>
+      <a class="btn btn-ghost" href="#contact">Добавить к съёмке</a>
+    </div>`;
+  document.getElementById('packages').innerHTML = PRICES.packages.map(p=>
+    `<div class="pkg"><b>${p.b}</b><span>${p.s}</span></div>`).join('');
+}
+function renderReviews(){
+  document.getElementById('revGrid').innerHTML = REVIEWS.map(r=>`
+    <div class="rev">
+      <div class="stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div>
+      <p>«${r.text}»</p>
+      <div class="who">${r.name}</div>
+    </div>`).join('');
+}
+const FAQ = [
+  ['Снимаете ли вы в школах и к 1 сентября?','Да! Школьная съёмка — одно из главных направлений: 1 сентября, выпускные, школьные будни, портреты классов. Пишите заранее — места на 1 сентября разбирают быстро.'],
+  ['Как проходит съёмка с ребёнком?','Без давления и постановки «замри-улыбнись». Я даю ребёнку освоиться, играю с ним и ловлю настоящие эмоции. Родителям остаётся просто быть рядом.'],
+  ['Сколько длится съёмка и сколько будет фото?','Базовая ставка — за час. Точное число обработанных кадров зависит от формата съёмки; обсудим при заявке.'],
+  ['Как я получу готовые фотографии?','Я загружаю фото в вашу личную галерею на сайте. Оттуда их можно скачать — как по одному кадру, так и весь альбом одним архивом.'],
+  ['Вы правда снимаете на льду?','Да. Я бывшая фигуристка, поэтому фигурное катание и хоккей — моя стихия: чувствую движение и заранее вижу, где будет кульминация.'],
+  ['Работаете с детскими садами и спортшколами?','Да, снимаю группы и мероприятия. Напишите в форме — обсудим формат и условия.'],
+];
+function renderFaq(){
+  document.getElementById('faqList').innerHTML = FAQ.map(([q,a])=>`
+    <div class="qa"><button onclick="toggleQa(this)"><span>${q}</span><span class="plus"></span></button>
+    <div class="ans"><p>${a}</p></div></div>`).join('');
+}
+function toggleQa(btn){
+  const qa = btn.parentElement, ans = qa.querySelector('.ans');
+  const open = qa.classList.toggle('open');
+  ans.style.maxHeight = open ? ans.scrollHeight+'px' : 0;
+}
+
+/* =========================================================
+   LIGHTBOX
+   ========================================================= */
+let lbList=[], lbIdx=0;
+function openLightbox(gi){
+  lbList = PHOTOS.filter(p=>curFilter==='all'||p.cat===curFilter);
+  const target = PHOTOS[gi];
+  lbIdx = lbList.indexOf(target);
+  showLb();
+  document.getElementById('lightbox').classList.add('show');
+  document.body.classList.add('no-scroll');
+}
+function showLb(){
+  const p = lbList[lbIdx];
+  document.getElementById('lbImg').src = p.src||ph(p.cat,(p.id.match(/\d+/)||[1])[0],1200,1500);
+  document.getElementById('lbImg').alt = p.cap;
+  document.getElementById('lbCap').textContent = p.cap+'  ·  '+(lbIdx+1)+' / '+lbList.length;
+}
+function lbStep(d){ lbIdx=(lbIdx+d+lbList.length)%lbList.length; showLb(); }
+function closeLightbox(){ document.getElementById('lightbox').classList.remove('show'); syncLock(); }
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('lightbox').classList.contains('show'))return;
+  if(e.key==='Escape')closeLightbox();
+  if(e.key==='ArrowRight')lbStep(1);
+  if(e.key==='ArrowLeft')lbStep(-1);
+});
+// свайп
+let tx=0;
+document.getElementById('lightbox').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+document.getElementById('lightbox').addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>50)lbStep(dx<0?1:-1);
+});
+document.getElementById('lightbox').addEventListener('click',e=>{if(e.target.id==='lightbox')closeLightbox();});
+
+/* =========================================================
+   КЛИЕНТСКАЯ ГАЛЕРЕЯ + СКАЧИВАНИЕ (одно фото + альбом ZIP)
+   ========================================================= */
+/* =========================================================
+   КЛИЕНТСКИЕ ГАЛЕРЕИ
+   ========================================================= */
+let GALLERIES = [];
+let galUnlocked = false;
+let galCurrent  = null; // текущая открытая галерея
+
+const galImgKey = (gid,pid) => `gal_${gid}_${pid}`;
+
+async function saveGalImage(gid, p){
+  if(p.src) await KV.set(galImgKey(gid,p.id), p.src);
+}
+async function loadGalImages(gal){
+  for(const p of gal.photos){
+    if(p.src) continue;
+    try{ const r=await KV.get(galImgKey(gal.id,p.id)); if(r) p.src=r; }catch(e){}
+  }
+}
+function saveGalMeta(){
+  const meta=GALLERIES.map(g=>({...g, photos:g.photos.map(p=>({id:p.id,cap:p.cap,tone:p.tone||'mix',hasSrc:!!p.src}))}));
+  KV.set('gal_meta_v1', JSON.stringify(meta));
+}
+async function loadGalMeta(){
+  try{
+    const raw=await KV.get('gal_meta_v1'); if(!raw) return;
+    const meta=JSON.parse(raw);
+    GALLERIES=meta.map(g=>({...g, photos:g.photos.map(p=>({...p,src:null}))}));
+  }catch(e){ console.warn('loadGalMeta:', e); }
+}
+
+function openGallery(){
+  galUnlocked=false; galCurrent=null;
+  renderGallery();
+  document.getElementById('galOverlay').classList.add('show'); syncLock();
+}
+
+async function unlockGallery(){
+  const v=(document.getElementById('galCode')?.value||'').trim().toUpperCase();
+  const gal=GALLERIES.find(g=>g.code.toUpperCase()===v);
+  const err=document.getElementById('galErr');
+  if(!gal){ if(err) err.textContent='Неверный код. Проверьте и попробуйте ещё раз.'; return; }
+  await loadGalImages(gal);
+  galCurrent=gal; galUnlocked=true; renderGallery();
+}
+
+function renderGallery(){
+  const body=document.getElementById('galBody');
+  if(!galUnlocked){
+    body.innerHTML=`
+      <div class="gate">
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="var(--ice-deep)" stroke-width="1.6" style="margin:0 auto 12px"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
+        <h3 style="font-family:var(--font-display);font-size:1.35rem;margin-bottom:6px">Личная галерея съёмки</h3>
+        <p style="color:#5c534b;margin-bottom:16px">Введите код доступа из сообщения от фотографа.</p>
+        <div class="field"><input id="galCode" placeholder="Код доступа" style="text-align:center;text-transform:uppercase" onkeydown="if(event.key==='Enter')unlockGallery()"></div>
+        <p id="galErr" style="color:#b4482f;font-size:.85rem;min-height:1.2em;margin-bottom:10px"></p>
+        <button class="btn btn-primary" style="width:100%" onclick="unlockGallery()">Открыть галерею</button>
+      </div>`;
+    return;
+  }
+  const g=galCurrent;
+  body.innerHTML=`
+    <div class="gal-bar">
+      <div class="grow">
+        <b style="font-family:var(--font-display)">${g.name}</b><br>
+        <small style="color:var(--muted)">${g.photos.length} фотографий · полное качество</small>
+      </div>
+      <button class="btn btn-primary" id="zipBtn" onclick="downloadAlbum()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
+        Скачать весь альбом (ZIP)
+      </button>
+    </div>
+    <div class="gal-grid">${g.photos.map((p,i)=>`
+      <div class="gal-item">
+        <img src="${p.src||ph(p.tone||'mix',i+1,400,400)}" alt="${p.cap||'Фото '+(i+1)}">
+        <button class="dl" title="Скачать это фото" onclick="downloadOne(${i})">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
+        </button>
+      </div>`).join('')}</div>
+    <p class="note" style="margin-top:16px">Скачивание работает в полном качестве. Одно фото — кнопка на кадре, весь альбом — ZIP-архив.</p>`;
+}
+
+function phToBlob(tone,n,size=800){
+  return new Promise(res=>{
+    const img=new Image();
+    img.onload=()=>{ const c=document.createElement('canvas'); c.width=size; c.height=size; c.getContext('2d').drawImage(img,0,0,size,size); c.toBlob(b=>res(b),'image/jpeg',0.85); };
+    img.src=ph(tone||'mix',n,size,size);
+  });
+}
+
+async function blobFromPhoto(p, idx){
+  if(p.src){
+    const r=await fetch(p.src); return r.blob();
+  }
+  return phToBlob(p.tone||'mix', idx+1);
+}
+
+async function downloadOne(i){
+  const p=galCurrent?.photos[i]; if(!p) return;
+  const blob=await blobFromPhoto(p,i);
+  triggerDownload(blob, `foto_${i+1}.jpg`);
+}
+
+async function downloadAlbum(){
+  const g=galCurrent; if(!g) return;
+  const btn=document.getElementById('zipBtn'); const old=btn.innerHTML;
+  btn.innerHTML='Готовлю архив…'; btn.disabled=true;
+  try{
+    const zip=new JSZip(); const folder=zip.folder(g.name);
+    for(let i=0;i<g.photos.length;i++){
+      const blob=await blobFromPhoto(g.photos[i],i);
+      folder.file(`foto_${i+1}.jpg`,blob);
+    }
+    const content=await zip.generateAsync({type:'blob'});
+    const safeName=g.name.replace(/[^а-яёa-z0-9]/gi,'_').toLowerCase();
+    triggerDownload(content, `album_${safeName}.zip`);
+  }catch(e){ console.error(e); }
+  btn.innerHTML=old; btn.disabled=false;
+}
+
+function triggerDownload(blob,name){
+  const url=URL.createObjectURL(blob); const a=document.createElement('a');
+  a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+
+/* =========================================================
+   ОТЗЫВЫ (премодерация) + ЗАЯВКИ
+   ========================================================= */
+let pickedStars=5;
+document.querySelectorAll('#starpick span').forEach(s=>{
+  s.addEventListener('click',()=>{ pickedStars=+s.dataset.v; paintStars(); });
+});
+function paintStars(){ document.querySelectorAll('#starpick span').forEach(s=>s.classList.toggle('on',+s.dataset.v<=pickedStars)); }
+paintStars();
+function submitReview(){
+  const name=document.getElementById('rvName').value.trim();
+  const text=document.getElementById('rvText').value.trim();
+  const revert='Отзыв не публикуется сразу: сначала его одобряет фотограф. Так на сайте остаются только реальные отзывы.';
+  if(!document.getElementById('rvSpam').checked) return inlineNote('revNote','Отметьте «Я не робот».',false,revert);
+  if(!name||!text) return inlineNote('revNote','Заполните имя и текст отзыва.',false,revert);
+  PENDING.push({name,text,stars:pickedStars});
+  document.getElementById('rvName').value=''; document.getElementById('rvText').value='';
+  document.getElementById('rvSpam').checked=false; pickedStars=5; paintStars();
+  saveState(); renderAdmin();
+  inlineNote('revNote','✓ Спасибо! Отзыв появится после проверки фотографом.',true,revert);
+}
+async function submitLead(){
+  const name    = document.getElementById('cName').value.trim();
+  const contact = document.getElementById('cContact').value.trim();
+  const revert  = 'Заявка придёт фотографу на почту. Обычно отвечаю в течение дня.';
+  if(!name||!contact) return inlineNote('leadNote','Укажите имя и контакт.',false,revert);
+  if(!document.getElementById('cAgree').checked) return inlineNote('leadNote','Подтвердите согласие на обработку персональных данных.',false,revert);
+
+  const lead = {
+    name, contact,
+    dir:  document.getElementById('cDir').value,
+    date: document.getElementById('cDate').value,
+    msg:  document.getElementById('cMsg').value.trim(),
+    when: new Date().toLocaleString('ru-RU')
+  };
+
+  // сохраняем в AdminPanel в любом случае
+  LEADS.push(lead); saveState(); renderAdmin();
+
+  // пробуем отправить письмо через EmailJS
+  const configured = EJS.publicKey !== 'ВАШИ_PUBLIC_KEY';
+  if(configured && EJS.ready){
+    inlineNote('leadNote','Отправляю…',undefined);
+    try{
+      await emailjs.send(EJS.serviceId, EJS.templateId, {
+        from_name:    lead.name,
+        from_contact: lead.contact,
+        direction:    lead.dir,
+        date:         lead.date || 'не указана',
+        message:      lead.msg  || '—',
+        sent_at:      lead.when,
+        reply_to:     lead.contact.includes('@') ? lead.contact : 'нет email — контакт: '+lead.contact
+      });
+      inlineNote('leadNote','✓ Заявка отправлена на почту! Отвечу в течение дня.',true,revert);
+    }catch(err){
+      console.warn('EmailJS error:', err);
+      inlineNote('leadNote','✓ Заявка сохранена (письмо не ушло — проверьте настройки EmailJS).',true,revert);
+    }
+  } else {
+    // EmailJS не настроен — заявка в AdminPanel, письмо не отправляется
+    inlineNote('leadNote','✓ Заявка сохранена.'+(configured?'':' Чтобы она приходила на почту — настройте EmailJS (инструкция в коде).'),true,revert);
+  }
+
+  ['cName','cContact','cDate','cMsg'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('cAgree').checked=false;
+}
+
+/* =========================================================
+   СИСТЕМА АУТЕНТИФИКАЦИИ — 2FA (TOTP + Яндекс.Ключ)
+   Два аккаунта: admin и photographer.
+   Защита: SHA-256 хэш пароля, блокировка после 5 попыток,
+   сессии на 8 часов, TOTP второй фактор.
+   ========================================================= */
+const AUTH_KEY  = 'auth_cfg_v2';
+const SESS_KEY  = 'auth_sess_v2';
+const SESS_MS   = 8 * 3600 * 1000;
+const MAX_ATT   = 5;
+const LOCK_MS   = 15 * 60 * 1000;
+
+let AU   = {};       // пользователи из KV
+let SESS = null;     // активная сессия
+let authStep = 'login'; // login | totp | firstpass | setup2fa
+let authPending = null; // логин на шаге totp/setup
+let authAttempts = {};  // {login:{n,lockedUntil}}
+let admIn = false, admTab = 'photos';
+
+async function sha256(s){
+  // crypto.subtle требует HTTPS; при открытии локального файла используем простой fallback
+  if(typeof crypto==='undefined'||!crypto.subtle){
+    let h=5381;
+    for(let i=0;i<(s+'yak_v2_salt').length;i++) h=((h<<5)+h)+((s+'yak_v2_salt').charCodeAt(i))|0;
+    const hex=Math.abs(h).toString(16).padStart(8,'0');
+    return (hex+hex+hex+hex+hex+hex+hex+hex).slice(0,64);
+  }
+  try{
+    const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s+'yak_v2_salt'));
+    return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+  }catch(e){
+    let h=5381;
+    for(let i=0;i<(s+'yak_v2_salt').length;i++) h=((h<<5)+h)+((s+'yak_v2_salt').charCodeAt(i))|0;
+    const hex=Math.abs(h).toString(16).padStart(8,'0');
+    return (hex+hex+hex+hex+hex+hex+hex+hex).slice(0,64);
+  }
+}
+
+async function initAuth(){
+  const raw=await KV.get(AUTH_KEY);
+  if(raw){ try{ AU=JSON.parse(raw); }catch(e){} }
+  const defaults={
+    admin:{ name:'Администратор',    role:'admin',         mustChange:true, totpEnabled:false, totpSecret:null, passHash:null },
+    photo:{ name:'Кристина Якунина', role:'photographer',  mustChange:true, totpEnabled:false, totpSecret:null, passHash:null }
+  };
+  const defPwd={ admin:'Admin@2024!', photo:'Photo@2024!' };
+  let chg=false;
+  for(const [u,d] of Object.entries(defaults)){
+    if(!AU[u]){ AU[u]={...d, passHash:await sha256(defPwd[u])}; chg=true; }
+  }
+  if(chg) await KV.set(AUTH_KEY,JSON.stringify(AU));
+  const sr=await KV.get(SESS_KEY);
+  if(sr){ try{ const s=JSON.parse(sr); if(s.exp>Date.now()){ SESS=s; admIn=true; } else await KV.del(SESS_KEY); }catch(e){} }
+}
+
+function isLocked(u){
+  const a=authAttempts[u]; if(!a?.lockedUntil) return false;
+  if(Date.now()>a.lockedUntil){ delete authAttempts[u]; return false; } return true;
+}
+function failAtt(u){ if(!authAttempts[u]) authAttempts[u]={n:0}; authAttempts[u].n++; if(authAttempts[u].n>=MAX_ATT) authAttempts[u].lockedUntil=Date.now()+LOCK_MS; }
+function okAtt(u){ delete authAttempts[u]; }
+function attLeft(u){ const a=authAttempts[u]; return MAX_ATT-(a?.n||0); }
+
+async function verifyTotp(u,code){
+  const usr=AU[u]; if(!usr?.totpEnabled||!usr.totpSecret) return true;
+  if(typeof OTPAuth==='undefined') return false;
+  try{
+    const t=new OTPAuth.TOTP({issuer:'YakuninaPhoto',label:u,algorithm:'SHA1',digits:6,period:30,
+      secret:OTPAuth.Secret.fromBase32(usr.totpSecret)});
+    return t.validate({token:code.replace(/\s/g,''),window:1})!==null;
+  }catch(e){ return false; }
+}
+
+function genSecret(){
+  const c='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567',a=new Uint8Array(32);
+  crypto.getRandomValues(a); return [...a].map(b=>c[b%32]).join('');
+}
+function totpUri(u,sec){ return `otpauth://totp/${encodeURIComponent('YakuninaPhoto:'+u)}?secret=${sec}&issuer=YakuninaPhoto&algorithm=SHA1&digits=6&period=30`; }
+
+async function openSess(u){
+  SESS={user:u,role:AU[u].role,name:AU[u].name,exp:Date.now()+SESS_MS};
+  await KV.set(SESS_KEY,JSON.stringify(SESS)); admIn=true;
+}
+async function doLogout(){
+  SESS=null; admIn=false; authStep='login'; authPending=null;
+  await KV.del(SESS_KEY); renderAdmin();
+}
+
+/* --- Рендер входа --- */
+function openAdmin(){ renderAdmin(); document.getElementById('admOverlay').classList.add('show'); syncLock(); }
+
+function renderAdmin(){
+  const body=document.getElementById('admBody');
+  if(!admIn){ renderAuthStep(body); return; }
+  const pendingBadge=PENDING.length?`<span class="badge">${PENDING.length}</span>`:'';
+  const leadBadge=LEADS.length?`<span class="badge">${LEADS.length}</span>`:'';
+  const isAdmin=SESS?.role==='admin';
+  body.innerHTML=`
+    <div class="admin-tabs">
+      <button class="${admTab==='photos'?'active':''}"   onclick="admGo('photos')">Фотографии</button>
+      <button class="${admTab==='prices'?'active':''}"   onclick="admGo('prices')">Цены</button>
+      <button class="${admTab==='galleries'?'active':''}" onclick="admGo('galleries')">Галереи клиентов</button>
+      <button class="${admTab==='reviews'?'active':''}"  onclick="admGo('reviews')">Отзывы ${pendingBadge}</button>
+      <button class="${admTab==='leads'?'active':''}"    onclick="admGo('leads')">Заявки ${leadBadge}</button>
+      ${isAdmin?`<button class="${admTab==='security'?'active':''}" onclick="admGo('security')">🔐 Безопасность</button>`:''}
+    </div>
+    <p class="note" style="margin:-8px 0 16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+      <span id="saveIndicator">${CAN_SAVE?'✓ Сохранено':'⚠ Демо-режим'}</span>
+      <span style="color:var(--muted)">${SESS?.name||''} · <a href="javascript:void(0)" onclick="doLogout()" style="color:var(--ice-deep)">Выйти</a></span>
+    </p>
+    <div class="admin-pane ${admTab==='photos'?'active':''}"    id="panePhotos"></div>
+    <div class="admin-pane ${admTab==='prices'?'active':''}"    id="panePrices"></div>
+    <div class="admin-pane ${admTab==='galleries'?'active':''}" id="paneGalleries"></div>
+    <div class="admin-pane ${admTab==='reviews'?'active':''}"   id="paneReviews"></div>
+    <div class="admin-pane ${admTab==='leads'?'active':''}"     id="paneLeads"></div>
+    <div class="admin-pane ${admTab==='security'?'active':''}"  id="paneSecurity"></div>`;
+  renderAdmPhotos(); renderAdmPrices(); renderAdmGalleries(); renderAdmReviews(); renderAdmLeads();
+  if(isAdmin && admTab==='security') renderAdmSecurity();
+}
+
+function renderAuthStep(body){
+  const lock=authPending && isLocked(authPending);
+  const lockMin=lock?Math.ceil(((authAttempts[authPending]?.lockedUntil||0)-Date.now())/60000):0;
+
+  if(authStep==='login'){
+    body.innerHTML=`
+      <div class="gate">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--ice-deep)" stroke-width="1.6" style="margin:0 auto 12px"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg>
+        <h3 style="font-family:var(--font-display);font-size:1.3rem;margin-bottom:16px">Вход в административную панель</h3>
+        <div class="field"><label for="aLogin">Логин</label><input id="aLogin" autocomplete="username" placeholder="Логин"></div>
+        <div class="field"><label for="aPass">Пароль</label><input id="aPass" type="password" autocomplete="current-password" placeholder="Пароль" onkeydown="if(event.key==='Enter')doLogin()"></div>
+        <p id="authErr" style="color:#b4482f;font-size:.85rem;min-height:1.2em;margin-bottom:10px"></p>
+        <button class="btn btn-primary" style="width:100%" onclick="doLogin()">Войти →</button>
+        <p style="font-size:.78rem;color:var(--muted);margin-top:14px">При первом входе потребуется смена пароля и настройка приложения-аутентификатора (Яндекс.Ключ или аналог)</p>
+      </div>`;
+    return;
+  }
+
+  if(authStep==='firstpass'){
+    body.innerHTML=`
+      <div class="gate">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--ice-deep)" stroke-width="1.6" style="margin:0 auto 12px"><path d="M12 17a2 2 0 100-4 2 2 0 000 4z"/><path d="M4 10V7a8 8 0 1116 0v3"/><rect x="2" y="10" width="20" height="12" rx="3"/></svg>
+        <h3 style="font-family:var(--font-display);font-size:1.2rem;margin-bottom:8px">Смените временный пароль</h3>
+        <p style="color:#5c534b;margin-bottom:14px;font-size:.88rem">Придумайте надёжный пароль: минимум 8 символов, цифры и спецсимволы</p>
+        <div class="field"><label>Новый пароль</label><input id="np1" type="password" placeholder="Минимум 8 символов"></div>
+        <div class="field"><label>Повторите пароль</label><input id="np2" type="password" placeholder="Повторите пароль" onkeydown="if(event.key==='Enter')doChangePass()"></div>
+        <p id="authErr" style="color:#b4482f;font-size:.85rem;min-height:1.2em;margin-bottom:10px"></p>
+        <button class="btn btn-primary" style="width:100%" onclick="doChangePass()">Сохранить и продолжить →</button>
+      </div>`;
+    return;
+  }
+
+  if(authStep==='setup2fa'){
+    const sec=AU[authPending]._tmpSecret||(AU[authPending]._tmpSecret=genSecret());
+    const uri=totpUri(authPending,sec);
+    body.innerHTML=`
+      <div class="gate">
+        <h3 style="font-family:var(--font-display);font-size:1.2rem;margin-bottom:6px">Настройка двухфакторной аутентификации</h3>
+        <p style="color:#5c534b;margin-bottom:12px;font-size:.88rem">Установите <strong>Яндекс.Ключ</strong>, <strong>Google Authenticator</strong> или <strong>Microsoft Authenticator</strong> и отсканируйте QR-код</p>
+        <div id="qrBox" style="margin:0 auto 12px;width:160px;height:160px;background:#fff;border-radius:12px;padding:8px;box-shadow:var(--shadow-sm)"></div>
+        <p style="font-size:.78rem;color:var(--muted);margin-bottom:14px">Или введите ключ вручную: <code style="font-size:.82rem;background:var(--ice-tint);padding:2px 6px;border-radius:5px">${sec}</code></p>
+        <div class="field"><label>Код из приложения (6 цифр)</label><input id="totpCode" type="tel" maxlength="6" placeholder="000000" style="text-align:center;font-size:1.3rem;letter-spacing:.3em" onkeydown="if(event.key==='Enter')doSetup2fa()"></div>
+        <p id="authErr" style="color:#b4482f;font-size:.85rem;min-height:1.2em;margin-bottom:10px"></p>
+        <button class="btn btn-primary" style="width:100%" onclick="doSetup2fa()">Подтвердить и войти →</button>
+      </div>`;
+    setTimeout(()=>{
+      const box=document.getElementById('qrBox'); if(!box||typeof QRCode==='undefined') return;
+      box.innerHTML='';
+      new QRCode(box,{text:uri,width:144,height:144,correctLevel:QRCode.CorrectLevel.M});
+    },100);
+    return;
+  }
+
+  if(authStep==='totp'){
+    body.innerHTML=`
+      <div class="gate">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--ice-deep)" stroke-width="1.6" style="margin:0 auto 12px"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/><path d="M9 7h6M9 11h6"/></svg>
+        <h3 style="font-family:var(--font-display);font-size:1.2rem;margin-bottom:6px">Введите код из приложения</h3>
+        <p style="color:#5c534b;margin-bottom:16px;font-size:.88rem">Откройте Яндекс.Ключ (или другой аутентификатор) и введите 6-значный код</p>
+        ${lock?`<div class="hint" style="color:#b4482f;border-color:#e7c3b8">Слишком много попыток. Подождите ${lockMin} мин.</div>`:''}
+        <div class="field"><input id="totpCode" type="tel" maxlength="6" placeholder="000000" style="text-align:center;font-size:1.3rem;letter-spacing:.3em" ?disabled="${lock}" onkeydown="if(event.key==='Enter')doTotp()"></div>
+        <p id="authErr" style="color:#b4482f;font-size:.85rem;min-height:1.2em;margin-bottom:10px"></p>
+        <button class="btn btn-primary" style="width:100%" onclick="doTotp()" ${lock?'disabled':''}>Войти →</button>
+        <button class="btn btn-ghost" style="width:100%;margin-top:8px" onclick="authStep='login';authPending=null;renderAdmin()">← Назад</button>
+      </div>`;
+    setTimeout(()=>{ const el=document.getElementById('totpCode'); if(el&&!lock) el.focus(); },80);
+  }
+}
+
+/* --- Логика шагов --- */
+async function doLogin(){
+  const u=(document.getElementById('aLogin')?.value||'').trim().toLowerCase();
+  const p=document.getElementById('aPass')?.value||'';
+  const err=document.getElementById('authErr');
+  if(!u||!p){ if(err) err.textContent='Заполните логин и пароль'; return; }
+  if(!AU[u]){ if(err) err.textContent='Неверный логин или пароль'; return; }
+  if(isLocked(u)){
+    const m=Math.ceil(((authAttempts[u]?.lockedUntil||0)-Date.now())/60000);
+    if(err) err.textContent=`Слишком много попыток. Подождите ${m} мин.`; return;
+  }
+  const hash=await sha256(p);
+  if(hash!==AU[u].passHash){ failAtt(u);
+    const left=attLeft(u);
+    if(err) err.textContent=left>0?`Неверный пароль. Осталось попыток: ${left}`:`Аккаунт заблокирован на ${LOCK_MS/60000} мин.`;
+    return;
+  }
+  okAtt(u); authPending=u;
+  if(AU[u].mustChange){ authStep='firstpass'; renderAdmin(); return; }
+  if(!AU[u].totpEnabled){ authStep='setup2fa'; renderAdmin(); return; }
+  authStep='totp'; renderAdmin();
+}
+
+async function doChangePass(){
+  const p1=document.getElementById('np1')?.value||'';
+  const p2=document.getElementById('np2')?.value||'';
+  const err=document.getElementById('authErr');
+  if(p1.length<8){ if(err) err.textContent='Пароль минимум 8 символов'; return; }
+  if(!/[0-9]/.test(p1)||!/[^a-zA-Z0-9]/.test(p1)){ if(err) err.textContent='Нужны цифры и спецсимволы (например ! @ # $)'; return; }
+  if(p1!==p2){ if(err) err.textContent='Пароли не совпадают'; return; }
+  AU[authPending].passHash=await sha256(p1); AU[authPending].mustChange=false;
+  await KV.set(AUTH_KEY,JSON.stringify(AU));
+  if(!AU[authPending].totpEnabled){ authStep='setup2fa'; renderAdmin(); return; }
+  authStep='totp'; renderAdmin();
+}
+
+async function doSetup2fa(){
+  const code=(document.getElementById('totpCode')?.value||'').trim();
+  const err=document.getElementById('authErr');
+  if(code.length!==6){ if(err) err.textContent='Введите 6-значный код'; return; }
+  const sec=AU[authPending]._tmpSecret;
+  if(!sec){ if(err) err.textContent='Ошибка: перезагрузите страницу'; return; }
+  if(typeof OTPAuth==='undefined'){ if(err) err.textContent='Библиотека аутентификации не загружена — проверьте интернет'; return; }
+  try{
+    const t=new OTPAuth.TOTP({issuer:'YakuninaPhoto',label:authPending,algorithm:'SHA1',digits:6,period:30,secret:OTPAuth.Secret.fromBase32(sec)});
+    if(t.validate({token:code,window:1})===null){ if(err) err.textContent='Неверный код. Убедитесь что время на телефоне точное'; return; }
+  }catch(e){ if(err) err.textContent='Ошибка проверки кода'; return; }
+  AU[authPending].totpSecret=sec; AU[authPending].totpEnabled=true; delete AU[authPending]._tmpSecret;
+  await KV.set(AUTH_KEY,JSON.stringify(AU));
+  await openSess(authPending); authStep='login'; authPending=null; renderAdmin();
+}
+
+async function doTotp(){
+  const code=(document.getElementById('totpCode')?.value||'').trim();
+  const err=document.getElementById('authErr');
+  const u=authPending;
+  if(isLocked(u)){ if(err) err.textContent='Аккаунт заблокирован'; return; }
+  if(code.length!==6){ if(err) err.textContent='Введите 6-значный код'; return; }
+  const ok=await verifyTotp(u,code);
+  if(!ok){ failAtt(u);
+    const left=attLeft(u);
+    if(err) err.textContent=left>0?`Неверный код. Осталось попыток: ${left}`:`Аккаунт заблокирован на ${LOCK_MS/60000} мин.`;
+    return;
+  }
+  okAtt(u); await openSess(u); authStep='login'; authPending=null; renderAdmin();
+}
+
+function admGo(t){ admTab=t; renderAdmin(); }
+
+/* --- Панель безопасности (только admin) --- */
+function renderAdmSecurity(){
+  const el=document.getElementById('paneSecurity'); if(!el) return;
+  el.innerHTML=`<h4 style="font-family:var(--font-display);margin-bottom:16px">Управление пользователями и безопасностью</h4>`
+    +Object.entries(AU).map(([u,d])=>`
+      <div class="adm-row" style="flex-wrap:wrap;gap:10px;margin-bottom:12px">
+        <div class="grow">
+          <b style="font-family:var(--font-display)">${d.name}</b> <span style="color:var(--muted);font-size:.82rem">(${u})</span>
+          <br><small style="color:${d.totpEnabled?'var(--ice-deep)':'#b4482f'}">2FA: ${d.totpEnabled?'✓ включена':'✗ не настроена'}</small>
+          · <small style="color:var(--muted)">Роль: ${d.role}</small>
+        </div>
+        <button class="btn btn-ghost mini" onclick="admResetPass('${u}')">Сбросить пароль</button>
+        <button class="btn btn-ghost mini ${d.totpEnabled?'danger':''}" onclick="admReset2fa('${u}')">${d.totpEnabled?'Сбросить 2FA':'Настроить 2FA'}</button>
+      </div>`).join('');
+}
+
+async function admResetPass(u){
+  if(!confirm(`Сбросить пароль пользователя «${AU[u]?.name}»? При следующем входе потребуется смена.`)) return;
+  AU[u].mustChange=true; await KV.set(AUTH_KEY,JSON.stringify(AU));
+  inlineNote('saveIndicator',`Пароль ${AU[u].name} сброшен`,true,'✓ Сохранено');
+  renderAdmSecurity();
+}
+async function admReset2fa(u){
+  if(!confirm(`Сбросить 2FA пользователя «${AU[u]?.name}»? При следующем входе потребуется настройка заново.`)) return;
+  AU[u].totpEnabled=false; AU[u].totpSecret=null; delete AU[u]._tmpSecret;
+  await KV.set(AUTH_KEY,JSON.stringify(AU));
+  inlineNote('saveIndicator',`2FA ${AU[u].name} сброшена`,true,'✓ Сохранено');
+  renderAdmSecurity();
+}
+
+
+let admGalId = null; // id открытой галереи в админке
+
+function renderAdmGalleries(){
+  const el=document.getElementById('paneGalleries'); if(!el) return;
+  if(admGalId){
+    const g=GALLERIES.find(x=>x.id===admGalId);
+    if(!g){ admGalId=null; renderAdmGalleries(); return; }
+    el.innerHTML=`
+      <div style="display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap">
+        <button class="btn btn-ghost mini" onclick="admGalId=null;renderAdmGalleries()">← Все галереи</button>
+        <h4 style="font-family:var(--font-display);margin:0;flex:1">${g.name}</h4>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+        <div class="field"><label>Название галереи</label><input id="galEditName" value="${g.name.replace(/"/g,'&quot;')}"></div>
+        <div class="field"><label>Код доступа для клиента</label><input id="galEditCode" value="${g.code}" style="text-transform:uppercase"></div>
+      </div>
+      <button class="btn btn-primary mini" onclick="saveGalMeta_()" style="margin-bottom:20px">Сохранить название и код</button>
+      <div class="dropzone" id="galDrop">Перетащите фото сюда или нажмите — они появятся в галерее клиента</div>
+      <input type="file" id="galFileIn" accept="image/*" multiple hidden>
+      <div class="adm-list" id="galPhotoList" style="margin-top:14px"></div>`;
+    renderGalPhotoList(g);
+    const drop=el.querySelector('#galDrop'), fin=el.querySelector('#galFileIn');
+    drop.onclick=()=>fin.click();
+    fin.onchange=e=>addGalFiles(e.target.files,g);
+    drop.ondragover=e=>{e.preventDefault();drop.classList.add('drag')};
+    drop.ondragleave=()=>drop.classList.remove('drag');
+    drop.ondrop=e=>{e.preventDefault();drop.classList.remove('drag');addGalFiles(e.dataTransfer.files,g)};
+    return;
+  }
+  el.innerHTML=`
+    <div style="display:flex;gap:12px;margin-bottom:18px;flex-wrap:wrap;align-items:flex-end">
+      <div class="field" style="flex:1;min-width:160px;margin:0"><label>Название новой галереи</label><input id="newGalName" placeholder="Например: Садик «Радуга» май 2025"></div>
+      <div class="field" style="width:160px;margin:0"><label>Код доступа</label><input id="newGalCode" placeholder="РАДУГА2025" style="text-transform:uppercase"></div>
+      <button class="btn btn-primary" onclick="createGallery()">+ Создать галерею</button>
+    </div>
+    <div class="adm-list" id="galList"></div>`;
+  const list=el.querySelector('#galList');
+  if(!GALLERIES.length){ list.innerHTML='<p style="color:var(--muted)">Галерей пока нет. Создайте первую выше.</p>'; return; }
+  list.innerHTML=GALLERIES.map(g=>`
+    <div class="adm-row">
+      <div class="grow">
+        <b style="font-family:var(--font-display)">${g.name}</b><br>
+        <small style="color:var(--muted)">Код: <code style="background:var(--ice-tint);padding:1px 6px;border-radius:5px">${g.code}</code>
+        · ${g.photos.length} фото · создана: ${g.created}</small>
+      </div>
+      <button class="btn btn-ghost mini" onclick="admGalId='${g.id}';renderAdmGalleries()">Открыть →</button>
+      <button class="btn btn-ghost mini danger" onclick="deleteGallery('${g.id}')">Удалить</button>
+    </div>`).join('');
+}
+
+function renderGalPhotoList(g){
+  const el=document.getElementById('galPhotoList'); if(!el) return;
+  if(!g.photos.length){ el.innerHTML='<p style="color:var(--muted)">В галерее пока нет фотографий.</p>'; return; }
+  el.innerHTML=g.photos.map((p,i)=>`
+    <div class="adm-row">
+      <img src="${p.src||ph(p.tone||'mix',i+1,120,120)}" alt="" style="width:60px;height:60px;border-radius:9px;object-fit:cover;flex:0 0 auto">
+      <div class="grow">
+        <input class="cap" value="${(p.cap||'').replace(/"/g,'&quot;')}" placeholder="Подпись к фото (опц.)"
+          onchange="editGalCap('${g.id}',${i},this.value)" style="font-size:16px">
+        <small style="color:var(--muted)">Фото ${i+1}</small>
+      </div>
+      <button class="btn btn-ghost mini danger" onclick="delGalPhoto('${g.id}',${i})">Удалить</button>
+    </div>`).join('');
+}
+
+function createGallery(){
+  const name=(document.getElementById('newGalName')?.value||'').trim();
+  const code=(document.getElementById('newGalCode')?.value||'').trim().toUpperCase();
+  if(!name||!code){ inlineNote('saveIndicator','Заполните название и код',false,'✓ Сохранено'); return; }
+  if(GALLERIES.find(g=>g.code===code)){ inlineNote('saveIndicator','Такой код уже существует',false,'✓ Сохранено'); return; }
+  const id='g'+Date.now();
+  const now=new Date().toLocaleDateString('ru-RU');
+  GALLERIES.push({id,name,code,created:now,photos:[]});
+  saveGalMeta();
+  admGalId=id; renderAdmGalleries();
+}
+
+function saveGalMeta_(){
+  const g=GALLERIES.find(x=>x.id===admGalId); if(!g) return;
+  g.name=(document.getElementById('galEditName')?.value||g.name).trim();
+  g.code=(document.getElementById('galEditCode')?.value||g.code).trim().toUpperCase();
+  saveGalMeta();
+  renderAdmGalleries();
+  inlineNote('saveIndicator','✓ Галерея обновлена',true,'✓ Сохранено');
+}
+
+async function addGalFiles(files,g){
+  const arr=[...files].filter(f=>f.type.startsWith('image/'));
+  if(!arr.length) return;
+  for(const f of arr){
+    const src=await compressImage(f);
+    if(!src) continue;
+    const id='gp'+Date.now()+Math.random().toString(36).slice(2,6);
+    const p={id,cap:'',tone:'mix',src};
+    g.photos.push(p);
+    await saveGalImage(g.id,p);
+  }
+  saveGalMeta();
+  renderGalPhotoList(g);
+  inlineNote('saveIndicator',`✓ Добавлено ${arr.length} фото в галерею`,true,'✓ Сохранено');
+}
+
+function editGalCap(gid,idx,val){
+  const g=GALLERIES.find(x=>x.id===gid); if(!g||!g.photos[idx]) return;
+  g.photos[idx].cap=val; saveGalMeta();
+}
+
+async function delGalPhoto(gid,idx){
+  const g=GALLERIES.find(x=>x.id===gid); if(!g) return;
+  const p=g.photos[idx];
+  if(p) await KV.del(galImgKey(gid,p.id));
+  g.photos.splice(idx,1); saveGalMeta();
+  renderGalPhotoList(g);
+}
+
+async function deleteGallery(gid){
+  const g=GALLERIES.find(x=>x.id===gid);
+  if(!g||!confirm(`Удалить галерею «${g.name}»? Все фото удалятся безвозвратно.`)) return;
+  for(const p of g.photos) await KV.del(galImgKey(gid,p.id));
+  GALLERIES=GALLERIES.filter(x=>x.id!==gid); saveGalMeta();
+  renderAdmGalleries();
+}
+
+let admPhotoCat='sad';
+function renderAdmPhotos(){
+  const el=document.getElementById('panePhotos'); if(!el)return;
+  el.innerHTML=`
+    <div class="field" style="max-width:280px">
+      <label>Направление</label>
+      <select id="admCat" onchange="admPhotoCat=this.value;renderAdmPhotos()">${CATS.map(c=>`<option value="${c.id}" ${c.id===admPhotoCat?'selected':''}>${c.title}</option>`).join('')}</select>
+    </div>
+    <div class="dropzone" id="drop">Перетащите фото сюда или нажмите, чтобы выбрать<br><small>JPG/PNG — так фотограф добавляет реальные кадры</small></div>
+    <input type="file" id="fileIn" accept="image/*" multiple hidden>
+    <div class="adm-list" id="admPhotoList" style="margin-top:16px"></div>`;
+  const cat = admPhotoCat;
+  const list = PHOTOS.filter(p=>p.cat===cat);
+  document.getElementById('admPhotoList').innerHTML = list.map(p=>{
+    const gi=PHOTOS.indexOf(p);
+    return `<div class="adm-row">
+      <img src="${p.src||ph(p.cat,(p.id.match(/\d+/)||[1])[0],120,120)}" alt="">
+      <div class="grow"><input class="cap" value="${p.cap.replace(/"/g,'&quot;')}" onchange="editCap(${gi}, this.value)"><small>подпись / alt для SEO</small></div>
+      <button class="btn btn-ghost mini danger" onclick="delPhoto(${gi})">Удалить</button>
+    </div>`;
+  }).join('') || '<p style="color:var(--muted)">В этом направлении пока нет фото.</p>';
+  // drag&drop
+  const drop=document.getElementById('drop'), fin=document.getElementById('fileIn');
+  drop.onclick=()=>fin.click();
+  fin.onchange=e=>addFiles(e.target.files, cat);
+  drop.ondragover=e=>{e.preventDefault();drop.classList.add('drag');};
+  drop.ondragleave=()=>drop.classList.remove('drag');
+  drop.ondrop=e=>{e.preventDefault();drop.classList.remove('drag');addFiles(e.dataTransfer.files,cat);};
+}
+async function addFiles(files, cat){
+  const arr=[...files]; if(!arr.length) return;
+  const meta=CATS.find(c=>c.id===cat);
+  const added=[]; let skipped=0;
+  for(const f of arr){
+    if(!f.type.startsWith('image/')){ skipped++; continue; }
+    const src=await compressImage(f);
+    if(!src){ skipped++; continue; }
+    added.push({cat, tone:meta.tone, cap:meta.title+' — новый кадр', id:cat+'new'+Date.now()+Math.random().toString(36).slice(2,6), src});
+  }
+  if(added.length) PHOTOS.unshift(...added);   // новые кадры — в начало галереи
+  admPhotoCat=cat;
+  for(const p of added){ await saveImage(p); }  // каждое фото — отдельным ключом (обходим лимит)
+  saveState();
+  renderAdmPhotos(); renderTiles(); applyFilter(cat);   // сразу показываем это направление в портфолио
+  if(added.length) toast(added.length+' фото опубликовано — уже на сайте: «Направления» и «Портфолио»'+(skipped?'. Пропущено: '+skipped:''));
+  else toast(skipped?'Формат не поддерживается (например, HEIC). Сохраните фото как JPG/PNG':'Не удалось добавить фото');
+}
+function editCap(gi,val){ PHOTOS[gi].cap=val; saveState(); renderMasonry(); toast('Подпись сохранена'); }
+function delPhoto(gi){ const p=PHOTOS[gi]; if(p&&p.src) KV.del(imgKey(p.id)); PHOTOS.splice(gi,1); saveState(); renderAdmPhotos(); renderMasonry(); renderTiles(); toast('Фото удалено'); }
+
+function renderAdmPrices(){
+  const el=document.getElementById('panePrices'); if(!el)return;
+  el.innerHTML=`
+    <p style="color:#5c534b;margin-bottom:14px">Меняйте цены вручную в любой момент — на сайте обновится сразу.</p>
+    <div class="adm-price"><label>Час съёмки, ₽</label><input type="number" id="pHour" value="${PRICES.hour}"></div>
+    <div class="adm-price"><label>Фотоальбом, ₽</label><input type="number" id="pAlbum" value="${PRICES.album}"></div>
+    <button class="btn btn-primary" onclick="savePrices()">Сохранить и опубликовать</button>`;
+}
+function savePrices(){
+  PRICES.hour=+document.getElementById('pHour').value||PRICES.hour;
+  PRICES.album=+document.getElementById('pAlbum').value||PRICES.album;
+  saveState(); renderPrices(); toast('Цены обновлены и сохранены');
+}
+function renderAdmReviews(){
+  const el=document.getElementById('paneReviews'); if(!el)return;
+  el.innerHTML=`
+    <h4 style="font-family:var(--font-display);margin-bottom:10px">На модерации (${PENDING.length})</h4>
+    <div class="adm-list">${PENDING.length?PENDING.map((r,i)=>`
+      <div class="adm-row"><div class="grow"><b style="font-family:var(--font-display)">${r.name}</b> <span style="color:var(--warm)">${'★'.repeat(r.stars)}</span><br><small style="color:#4d453e">${r.text}</small></div>
+      <button class="btn btn-primary mini" onclick="approveRev(${i})">Одобрить</button>
+      <button class="btn btn-ghost mini danger" onclick="rejectRev(${i})">Отклонить</button></div>`).join(''):'<p style="color:var(--muted)">Новых отзывов нет.</p>'}</div>
+    <h4 style="font-family:var(--font-display);margin:20px 0 10px">Опубликованные (${REVIEWS.length})</h4>
+    <div class="adm-list">${REVIEWS.map((r,i)=>`
+      <div class="adm-row"><div class="grow"><b style="font-family:var(--font-display)">${r.name}</b> <span style="color:var(--warm)">${'★'.repeat(r.stars)}</span><br><small style="color:#4d453e">${r.text}</small></div>
+      <button class="btn btn-ghost mini danger" onclick="delRev(${i})">Снять</button></div>`).join('')}</div>`;
+}
+function approveRev(i){ REVIEWS.unshift(PENDING.splice(i,1)[0]); saveState(); renderReviews(); renderAdmin(); toast('Отзыв опубликован'); }
+function rejectRev(i){ PENDING.splice(i,1); saveState(); renderAdmin(); toast('Отзыв отклонён'); }
+function delRev(i){ REVIEWS.splice(i,1); saveState(); renderReviews(); renderAdmin(); toast('Отзыв снят с публикации'); }
+function renderAdmLeads(){
+  const el=document.getElementById('paneLeads'); if(!el)return;
+  el.innerHTML = LEADS.length ? `<div class="adm-list">${LEADS.map(l=>`
+    <div class="adm-row"><div class="grow"><b style="font-family:var(--font-display)">${l.name}</b> · ${l.dir}<br>
+    <small style="color:#4d453e">${l.contact}${l.date?' · '+l.date:''}${l.msg?' · '+l.msg:''}</small><br><small style="color:var(--muted)">${l.when}</small></div></div>`).join('')}</div>`
+    : '<p style="color:var(--muted)">Заявок пока нет. Отправьте тестовую через форму на сайте.</p>';
+}
+
+/* =========================================================
+   ОБЩЕЕ: меню, скролл, reveal, toast
+   ========================================================= */
+// Якорные ссылки (#section) — плавный скролл без навигации фрейма
+document.addEventListener('click', e=>{
+  const a = e.target.closest('a[href^="#"]');
+  if(!a) return;
+  const href = a.getAttribute('href');
+  if(!href || href.length <= 1) return;
+  e.preventDefault();
+  const el = document.querySelector(href);
+  if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+}, true);
+
+function closeOverlay(id){ document.getElementById(id).classList.remove('show'); syncLock(); }
+[...document.querySelectorAll('.overlay')].forEach(o=>o.addEventListener('click',e=>{if(e.target===o){o.classList.remove('show');syncLock();}}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.overlay.show').forEach(o=>o.classList.remove('show'));syncLock();}});
+function syncLock(){
+  const menu=document.getElementById('mobileMenu');
+  const any=document.querySelector('.overlay.show') || (menu&&menu.style.display==='flex');
+  document.body.classList.toggle('no-scroll', !!any);
+}
+
+let toastT;
+function toast(msg){ /* всплывающие уведомления отключены по просьбе; на данные не влияет */ }
+
+// скромное подтверждение прямо под формой (вместо всплывающего тоста)
+function inlineNote(id, text, ok, revert){
+  const n=document.getElementById(id); if(!n) return;
+  n.textContent=text; n.style.color = ok===true ? 'var(--ice-deep)' : ok===false ? '#b4482f' : '';
+  n.style.fontWeight = ok===undefined ? '' : '600';
+  if(revert){ clearTimeout(n._t); n._t=setTimeout(()=>{ n.textContent=revert; n.style.color=''; n.style.fontWeight=''; }, 6000); }
+}
+
+/* Телефон/почта.
+   На опубликованном сайте (и в файле, открытом напрямую) — обычное поведение:
+   тап по телефону открывает звонилку, по почте — почтовый клиент.
+   В изолированном предпросмотре прямой переход очищает фрейм (белый экран),
+   поэтому там открываем обработчик в отдельном окне; если среда не даёт — копируем контакт. */
+document.addEventListener('click', e=>{
+  const a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+  if(!a) return;
+  let inIframe=false; try{ inIframe = window.self!==window.top; }catch(_){ inIframe=true; }
+  if(!inIframe) return;                       // реальный сайт — не мешаем, работает штатно
+  e.preventDefault();
+  const href=a.getAttribute('href');
+  const isTel=href.startsWith('tel:');
+  const val=href.replace(/^tel:|^mailto:/,'');
+  let opened=false;
+  try{ const w=window.open(href,'_blank'); if(w){ opened=true; setTimeout(()=>{try{w.close();}catch(_){}} ,400); } }catch(_){}
+  if(!opened){                                // окно заблокировано — показываем и копируем контакт
+    try{ if(navigator.clipboard) navigator.clipboard.writeText(val); }catch(_){}
+    toast((isTel?'Телефон':'Почта')+': '+val+' — скопировано. На опубликованном сайте откроется '+(isTel?'звонилка':'почта')+'.');
+  }
+});
+
+/* политика / положение об обработке персональных данных */
+/* =========================================================
+   ПОЛИТИКА И ПОЛОЖЕНИЕ ОБ ОБРАБОТКЕ ПЕРСОНАЛЬНЫХ ДАННЫХ
+   Составлены в соответствии с:
+   — Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных»
+     (ред. от 24.06.2025, с учётом изменений ФЗ № 233 от 08.08.2024,
+      ФЗ № 420 от 30.11.2024, ФЗ № 23 от 28.02.2025, ФЗ № 121 от 23.05.2025,
+      ФЗ № 156 от 24.06.2025)
+   — Постановлением Правительства РФ от 01.11.2012 № 1119
+   — Требованиями РКН, вступившими в силу с 30.05.2025
+   — Ст. 152.1 ГК РФ (охрана изображения гражданина)
+   Оператор: самозанятый, фотограф Якунина Кристина Михайловна
+   Сайт: [вставить URL после публикации]
+   Редакция: август 2025 г.
+   ========================================================= */
+
+const SITE_URL = 'yakunina-foto.ru'; // ← заменить на реальный домен после публикации
+const OPERATOR = 'Якунина Кристина Михайловна';
+const CITY     = 'г. Красноярск, Красноярский край';
+const EMAIL_OP = 'mir.yakunin@gmail.com';
+const PHONE_OP = '+7 (983) 143-88-84';
+const REV_DATE = 'август 2025 г.';
+
+/* ---------- ПОЛИТИКА ОБРАБОТКИ ПЕРСОНАЛЬНЫХ ДАННЫХ ---------- */
+const PRIVACY_POLICY = [
+  ['1. Общие положения и сфера применения',
+   `1.1. Настоящая Политика обработки персональных данных (далее — Политика) составлена в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных» (в ред. от 24.06.2025), иными применимыми нормативными правовыми актами Российской Федерации и определяет порядок обработки персональных данных на сайте ${SITE_URL}.
+   1.2. Оператором персональных данных в соответствии с п. 2 ч. 1 ст. 3 Федерального закона № 152-ФЗ является самозанятый гражданин: ${OPERATOR}, ${CITY}, тел.: ${PHONE_OP}, e-mail: ${EMAIL_OP} (далее — Оператор).
+   1.3. Настоящая Политика распространяется на все персональные данные, получаемые Оператором от субъектов персональных данных через сайт, а также в ходе оказания фотографических услуг.
+   1.4. Политика является общедоступным документом и размещена по постоянному адресу на сайте ${SITE_URL} в соответствии с ч. 2 ст. 18.1 Федерального закона № 152-ФЗ.
+   1.5. Используя сайт, направляя заявку или вступая в договорные отношения с Оператором, субъект персональных данных подтверждает, что ознакомлен с настоящей Политикой.`],
+
+  ['2. Основные понятия',
+   `В настоящей Политике используются следующие понятия:
+   Персональные данные — любая информация, относящаяся к прямо или косвенно определённому или определяемому физическому лицу (ст. 3 Федерального закона № 152-ФЗ).
+   Биометрические персональные данные — сведения, которые характеризуют физиологические и биологические особенности человека, в том числе изображения человека (фотографии), позволяющие установить его личность (ст. 11 Федерального закона № 152-ФЗ).
+   Обработка персональных данных — любое действие или совокупность действий, совершаемых с персональными данными: сбор, запись, систематизация, накопление, хранение, уточнение, использование, передача, обезличивание, блокирование, удаление, уничтожение.
+   Оператор — лицо, самостоятельно или совместно с другими лицами организующее и осуществляющее обработку персональных данных.
+   Субъект — физическое лицо, чьи персональные данные обрабатываются.
+   Автоматизированная обработка — обработка с использованием средств вычислительной техники.
+   Cookie — небольшие текстовые файлы, сохраняемые браузером на устройстве пользователя.`],
+
+  ['3. Состав и категории обрабатываемых персональных данных',
+   `3.1. При заполнении формы заявки на сайте Оператор получает: фамилию и/или имя; контактные данные — номер телефона и/или адрес электронной почты; пожелания и сообщение (по желанию субъекта); выбранное направление и желаемую дату съёмки.
+   3.2. В ходе оказания фотографических услуг (съёмка): изображения физических лиц (фотографии), которые в соответствии со ст. 11 Федерального закона № 152-ФЗ могут являться биометрическими персональными данными; при документальном оформлении договора — фамилия, имя, отчество, контактные данные, необходимые для заключения договора.
+   3.3. Персональные данные несовершеннолетних обрабатываются исключительно с письменного согласия их родителей или иных законных представителей (см. раздел 8).
+   3.4. Технические данные: файлы cookie, данные об устройстве и браузере, IP-адрес, статистика посещений в обезличенной форме (посредством Яндекс.Метрики).
+   3.5. Оператор не обрабатывает специальные категории персональных данных, указанные в ст. 10 Федерального закона № 152-ФЗ (расовую принадлежность, состояние здоровья и т.п.).`],
+
+  ['4. Цели обработки персональных данных',
+   `Оператор обрабатывает персональные данные в следующих целях:
+   — ответ на заявку и связь с потенциальным клиентом (ст. 6 ч. 1 п. 1, п. 5 Федерального закона № 152-ФЗ);
+   — согласование, подготовка и проведение фотосъёмки;
+   — передача готовых фотографических материалов заказчику;
+   — заключение и исполнение договора об оказании фотографических услуг (ст. 6 ч. 1 п. 5);
+   — публикация фотографий в портфолио Оператора — при наличии отдельного письменного согласия субъекта на распространение персональных данных (ст. 10.1 Федерального закона № 152-ФЗ);
+   — соблюдение требований законодательства РФ;
+   — обеспечение корректной работы сайта (технические и аналитические cookie).
+   Данные не используются для автоматизированного принятия решений, профилирования, рекламных рассылок без отдельного согласия.`],
+
+  ['5. Правовые основания обработки',
+   `Обработка персональных данных осуществляется на следующих основаниях (ст. 6 Федерального закона № 152-ФЗ):
+   — согласие субъекта персональных данных (ч. 1 п. 1 ст. 6);
+   — исполнение договора, стороной которого является субъект персональных данных (ч. 1 п. 5 ст. 6);
+   — соблюдение обязательных требований законодательства Российской Федерации (ч. 1 п. 2 ст. 6).
+   Обработка изображений (фотографий) как биометрических персональных данных осуществляется на основании отдельного письменного согласия субъекта или его законного представителя (ч. 1 ст. 11 Федерального закона № 152-ФЗ). Публикация (распространение) фотографий — на основании согласия на распространение персональных данных, оформляемого в соответствии со ст. 10.1 Федерального закона № 152-ФЗ.`],
+
+  ['6. Принципы обработки персональных данных',
+   `Оператор руководствуется следующими принципами (ст. 5 Федерального закона № 152-ФЗ):
+   — законность и справедливость целей и способов обработки;
+   — соответствие целей обработки целям, заявленным при сборе данных;
+   — недопустимость объединения баз данных, несовместимых по целям;
+   — обработка только тех данных, которые необходимы для заявленных целей;
+   — точность и актуальность данных;
+   — хранение в форме, позволяющей идентифицировать субъекта, не дольше, чем этого требуют цели обработки;
+   — обеспечение конфиденциальности и безопасности данных.`],
+
+  ['7. Сроки хранения и уничтожение данных',
+   `7.1. Персональные данные, полученные через форму заявки, хранятся в течение срока, необходимого для ответа на обращение и оказания услуги, но не более трёх лет с момента последнего взаимодействия.
+   7.2. Данные, связанные с исполнением договора, хранятся в течение срока, установленного законодательством РФ о бухгалтерском учёте и документообороте (до пяти лет), если применимо.
+   7.3. Изображения (фотографии), переданные заказчику и не включённые в портфолио, уничтожаются после завершения обслуживания либо по требованию субъекта.
+   7.4. По истечении сроков хранения или по отзыву согласия Оператор уничтожает персональные данные в срок не более 30 дней (в случаях, предусмотренных ч. 5 ст. 21 Федерального закона № 152-ФЗ, — в срок не более 7 рабочих дней).
+   7.5. Технические данные (cookie, статистика) хранятся в течение периода, определённого настройками браузера или сервиса аналитики.`],
+
+  ['8. Персональные данные несовершеннолетних',
+   `8.1. Оператор специализируется на детской фотографии, в связи с чем значительную часть обрабатываемых данных составляют изображения детей до 18 лет.
+   8.2. Съёмка несовершеннолетних и обработка их изображений осуществляются исключительно на основании письменного согласия родителей или иных законных представителей.
+   8.3. Публикация фотографий несовершеннолетних в портфолио, на сайте или в социальных сетях Оператора производится только при наличии отдельного письменного согласия на распространение, оформленного в соответствии со ст. 10.1 Федерального закона № 152-ФЗ.
+   8.4. Изображения детей в клиентских галереях на сайте доступны исключительно по индивидуальному коду доступа и не индексируются поисковыми системами.
+   8.5. Законный представитель вправе в любое время отозвать согласие и потребовать удаления изображений ребёнка.`],
+
+  ['9. Передача данных третьим лицам и трансграничная передача',
+   `9.1. Оператор не передаёт персональные данные третьим лицам без согласия субъекта, за исключением случаев, предусмотренных законодательством РФ.
+   9.2. Для обеспечения функционирования сайта Оператор использует:
+   — сервис аналитики Яндекс.Метрика (ООО «Яндекс», Россия) — в части обезличенных технических данных;
+   — сервис EmailJS (emailjs.com) для получения заявок — передаются имя и контактные данные заявителя исключительно с целью доставки письма Оператору.
+   9.3. Данные сервисы привлекаются в качестве лиц, осуществляющих обработку по поручению Оператора в соответствии с ч. 3 ст. 6 Федерального закона № 152-ФЗ, и не вправе использовать данные в иных целях.
+   9.4. Трансграничная передача персональных данных (в части сервиса EmailJS) осуществляется в соответствии с требованиями гл. 4 Федерального закона № 152-ФЗ при условии, что принимающая сторона обеспечивает надлежащую защиту данных.`],
+
+  ['10. Меры по обеспечению безопасности персональных данных',
+   `Оператор принимает следующие меры защиты (ст. 19 Федерального закона № 152-ФЗ, Постановление Правительства РФ № 1119 от 01.11.2012):
+   — HTTPS-протокол при передаче данных через сайт;
+   — разграничение прав доступа к административной части сайта;
+   — двухфакторная аутентификация (TOTP) для доступа к панели управления;
+   — хранение паролей в виде криптографических хэшей;
+   — использование исключительно российских или прошедших верификацию хостинг-решений для хранения данных клиентов;
+   — ограничение доступа к клиентским галереям посредством индивидуальных кодов;
+   — регулярное резервное копирование;
+   — уничтожение данных по истечении сроков хранения.`],
+
+  ['11. Файлы cookie',
+   `11.1. Сайт использует файлы cookie — текстовые файлы, сохраняемые браузером на устройстве пользователя.
+   11.2. Используются следующие категории cookie:
+   — Обязательные (технические): необходимы для работы сайта, хранения выбора пользователя и обеспечения безопасности сессий. Обработка осуществляется на основании законного интереса Оператора.
+   — Аналитические: Яндекс.Метрика собирает обезличенную статистику посещений для улучшения сайта. Обработка — на основании согласия пользователя, выраженного при принятии cookie-баннера.
+   11.3. Пользователь вправе отключить cookie в настройках браузера; при этом часть функций сайта может работать некорректно.
+   11.4. Согласие на аналитические cookie может быть отозвано через настройки браузера или путём обращения к Оператору.`],
+
+  ['12. Права субъекта персональных данных',
+   `В соответствии с гл. 3 Федерального закона № 152-ФЗ субъект персональных данных вправе:
+   — получить подтверждение факта обработки и сведения о составе обрабатываемых данных, целях и правовых основаниях обработки (ст. 14);
+   — требовать уточнения, блокирования или уничтожения своих персональных данных, если они являются неполными, устаревшими, неточными или незаконно полученными (ст. 21);
+   — отозвать ранее данное согласие на обработку (ч. 2 ст. 9);
+   — потребовать прекращения обработки персональных данных (ст. 21);
+   — требовать удаления опубликованных изображений (ст. 152.1 ГК РФ);
+   — обжаловать действия Оператора в Роскомнадзоре (rkn.gov.ru) или в судебном порядке (ст. 17);
+   — получить возмещение убытков и компенсацию морального вреда в судебном порядке (ст. 17).
+   Для реализации прав субъект направляет обращение по контактным данным Оператора. Ответ предоставляется в срок не более 10 рабочих дней.`],
+
+  ['13. Уведомление Роскомнадзора',
+   `В соответствии со ст. 22 Федерального закона № 152-ФЗ и изменениями, вступившими в силу с 30 мая 2025 года, Оператор обязан уведомить Роскомнадзор о намерении осуществлять обработку персональных данных до начала такой обработки и включён / подлежит включению в реестр операторов персональных данных. Уведомление подаётся через портал Госуслуги или сайт rkn.gov.ru.`],
+
+  ['14. Изменение Политики',
+   `14.1. Оператор вправе вносить изменения в настоящую Политику. Актуальная редакция постоянно размещена на сайте по адресу ${SITE_URL}.
+   14.2. Продолжение использования сайта после внесения изменений означает принятие субъектом обновлённой Политики.
+   14.3. Настоящая редакция: ${REV_DATE}.`],
+
+  ['15. Контактные данные Оператора',
+   `По всем вопросам, связанным с обработкой персональных данных, субъект вправе обратиться:
+   ${OPERATOR}
+   ${CITY}
+   Телефон: ${PHONE_OP}
+   E-mail: ${EMAIL_OP}
+   Сайт: ${SITE_URL}`],
+];
+
+/* ---------- СОГЛАСИЕ НА ОБРАБОТКУ ПДн (отдельный документ с 01.09.2025) ---------- */
+const CONSENT_DOC = [
+  ['Согласие на обработку персональных данных',
+   `Настоящее согласие составлено в соответствии с требованиями ст. 9 Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных» (в ред. от 24.06.2025) и является самостоятельным документом.`],
+
+  ['Кто является Оператором',
+   `Самозанятый гражданин ${OPERATOR}, ${CITY}, тел.: ${PHONE_OP}, e-mail: ${EMAIL_OP}, сайт: ${SITE_URL}.`],
+
+  ['Какие данные я предоставляю',
+   `Заполняя форму заявки на сайте ${SITE_URL}, я добровольно предоставляю: имя; номер телефона и/или адрес электронной почты; направление и желаемую дату съёмки; текст сообщения.`],
+
+  ['В каких целях будут обрабатываться мои данные',
+   `— Для ответа на мою заявку и первичной консультации.\n— Для согласования и проведения фотосъёмки.\n— Для исполнения договора об оказании фотографических услуг.\n— Для передачи готовых фотографий через закрытую клиентскую галерею на сайте.`],
+
+  ['Правовые основания и срок хранения',
+   `Обработка осуществляется на основании настоящего согласия (ч. 1 п. 1 ст. 6 Федерального закона № 152-ФЗ) и в целях исполнения договора (п. 5 той же статьи). Данные хранятся в течение трёх лет с момента последнего взаимодействия или до момента отзыва настоящего согласия.`],
+
+  ['Кому могут быть переданы мои данные',
+   `Данные не передаются третьим лицам в коммерческих целях. В технических целях (доставка электронного уведомления Оператору) используется сервис EmailJS; передаются исключительно имя и контактные данные заявителя.`],
+
+  ['Мои права',
+   `Я вправе в любое время:\n— отозвать настоящее согласие, направив обращение на e-mail Оператора;\n— потребовать уточнения, блокирования или удаления своих данных;\n— обжаловать действия Оператора в Роскомнадзоре (rkn.gov.ru) или в суде.
+   После отзыва согласия Оператор прекращает обработку и уничтожает данные в течение 30 дней, если иное не предусмотрено законодательством РФ.`],
+
+  ['Отдельное согласие на фотографирование и публикацию изображений',
+   `Настоящее согласие не является согласием на обработку биометрических персональных данных (фотографий) и на их публикацию в портфолио Оператора. Данные согласия оформляются отдельными документами перед проведением съёмки в соответствии со ст. 11 и ст. 10.1 Федерального закона № 152-ФЗ, а также ст. 152.1 ГК РФ.`],
+];
+
+function renderPolicy(){
+  const el=document.getElementById('policyDoc'); if(!el) return;
+  el.innerHTML=`
+    <div style="background:var(--ice-tint);border-radius:12px;padding:14px 18px;margin-bottom:20px;font-size:.88rem;color:var(--ice-deep)">
+      <b>Документ 1 из 2.</b> Политика обработки персональных данных — основной публичный документ Оператора, размещаемый на сайте.<br>
+      Составлен в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ (ред. от 24.06.2025).
+    </div>
+    ${PRIVACY_POLICY.map(([h,p])=>`<h4 class="policy-h">${h}</h4><p class="policy-p">${p.replace(/\n/g,'<br>')}</p>`).join('')}
+    <hr style="border:none;border-top:1px solid var(--line);margin:24px 0">
+    <div style="background:var(--warm-tint);border-radius:12px;padding:14px 18px;margin-bottom:20px;font-size:.88rem;color:#7a3f28">
+      <b>Документ 2 из 2.</b> Согласие на обработку персональных данных — отдельный документ (обязательно с 01.09.2025 по ст. 9 Федерального закона № 152-ФЗ в ред. ФЗ № 519 от 28.12.2024).
+    </div>
+    ${CONSENT_DOC.map(([h,p])=>`<h4 class="policy-h">${h}</h4><p class="policy-p">${p.replace(/\n/g,'<br>')}</p>`).join('')}`;
+}
+
+function policyFullHTML(docIndex=0){
+  const docs=[
+    {title:'Политика обработки персональных данных', data:PRIVACY_POLICY, note:'Составлена в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ (ред. от 24.06.2025)'},
+    {title:'Согласие на обработку персональных данных', data:CONSENT_DOC, note:'Оформлено в соответствии со ст. 9 Федерального закона от 27.07.2006 № 152-ФЗ (ред. от 24.06.2025)'},
+  ];
+  const doc=docs[docIndex]||docs[0];
+  const body=`<h1>${doc.title}</h1><p class="op">${OPERATOR} · ${CITY} · ${REV_DATE}<br><small>${doc.note}</small></p>`
+    +doc.data.map(([h,p])=>`<h2>${h}</h2><p>${p.replace(/\n/g,'<br>')}</p>`).join('');
+  return `<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${doc.title} — ${OPERATOR}</title>
+<style>
+body{font-family:'PT Serif',Georgia,'Times New Roman',serif;color:#1a1a1a;max-width:800px;margin:40px auto;padding:0 28px;line-height:1.7;font-size:15px}
+h1{font-size:1.45rem;margin-bottom:.4em;border-bottom:2px solid #1B9C97;padding-bottom:.4em}
+h2{font-size:1rem;font-weight:700;margin:22px 0 5px;color:#137672}
+p{margin:0 0 10px}
+.op{color:#555;font-size:.88rem;margin-bottom:24px;line-height:1.5}
+small{font-size:.82em}
+@media print{body{margin:20px;padding:0}h1{font-size:1.2rem}}
+</style></head><body>${body}
+<p style="margin-top:40px;font-size:.8rem;color:#999;border-top:1px solid #ddd;padding-top:12px">
+  Размещено на сайте ${SITE_URL} · Редакция: ${REV_DATE}
+</p>
+</body></html>`;
+}
+
+function downloadPolicy(){
+  const content=policyFullHTML(0)+'\n\n'+policyFullHTML(1);
+  const blob=new Blob([policyFullHTML(0)],{type:'text/html;charset=utf-8'});
+  triggerDownload(blob,'politika-obrabotki-personalnyh-dannyh.html');
+}
+function downloadConsent(){
+  const blob=new Blob([policyFullHTML(1)],{type:'text/html;charset=utf-8'});
+  triggerDownload(blob,'soglasie-na-obrabotku-personalnyh-dannyh.html');
+}
+function printPolicy(){
+  const w=window.open('','_blank');
+  if(!w){ return downloadPolicy(); }
+  w.document.write(policyFullHTML(0)); w.document.close();
+  setTimeout(()=>{ try{w.focus();w.print();}catch(e){} },300);
+}
+function showPrivacy(){ renderPolicy(); document.getElementById('privacyOverlay').classList.add('show'); syncLock(); }
+
+/* cookie-баннер */
+async function initCookie(){
+  let c=null; try{ c=await KV.get('cookie_consent'); }catch(e){}
+  if(!c && window.__cookieConsent) c='mem';
+  if(!c) document.getElementById('cookie').classList.add('show');
+}
+function setCookieConsent(v){
+  window.__cookieConsent=v;
+  KV.set('cookie_consent', v);
+  document.getElementById('cookie').classList.remove('show');
+  toast(v==='all'?'Cookie приняты':'Оставлены только необходимые cookie');
+}
+
+// burger
+const burger=document.getElementById('burger');
+function toggleMobileMenu(){
+  try{
+    const open=burger.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open);
+    let m=document.getElementById('mobileMenu');
+    if(open){
+      if(!m){
+        m=document.createElement('div'); m.id='mobileMenu'; m.className='mobile-open';
+        m.innerHTML=`
+          <a href="#napravleniya">Направления</a><a href="#portfolio">Портфолио</a>
+          <a href="#prices">Услуги и цены</a><a href="#about">Обо мне</a>
+          <a href="#reviews">Отзывы</a><a href="#contact">Контакты</a>
+          <button class="btn btn-ghost" onclick="openGallery();closeMobile()">Найти свои фото</button>
+          <a class="btn btn-primary" href="#contact" onclick="closeMobile()">Заказать съёмку</a>
+          <a class="msg" href="tel:+79831438884">Позвонить: +7 (983) 143-88-84</a>
+          <a class="msg" href="mailto:mir.yakunin@gmail.com">Почта: mir.yakunin@gmail.com</a>`;
+        document.body.appendChild(m);
+        m.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',closeMobile));
+      }
+      m.style.display='flex';
+    } else if(m){ m.style.display='none'; }
+    syncLock();
+  }catch(e){ console.warn('menu:', e); }
+}
+function closeMobile(){ try{ burger.classList.remove('open'); burger.setAttribute('aria-expanded',false); const m=document.getElementById('mobileMenu'); if(m)m.style.display='none'; syncLock(); }catch(e){} }
+
+// header shadow
+const hdr=document.getElementById('hdr');
+if(hdr) window.addEventListener('scroll',()=>hdr.classList.toggle('scrolled',window.scrollY>10));
+
+// reveal отключён
+function observeReveals(){}
+
+// Запасной рендер — если init() не сработал, рендерим через 300мс и 1.5с
+function safeRender(){
+  try{ if(!document.getElementById('tiles').children.length) renderTiles(); }catch(e){}
+  try{ if(!document.getElementById('faqList').children.length) renderFaq(); }catch(e){}
+  try{ if(!document.getElementById('priceGrid').children.length) renderPrices(); }catch(e){}
+  try{ if(!document.getElementById('revGrid').children.length) renderReviews(); }catch(e){}
+  try{ if(!document.getElementById('masonry').children.length){ renderFilters(); renderMasonry(); } }catch(e){}
+  try{ renderPolicy(); }catch(e){}
+}
+setTimeout(safeRender, 300);
+setTimeout(safeRender, 1500);
+
+// СИНХРОННЫЙ РЕНДЕР — выполняется немедленно без await, без async
+// Асинхронная загрузка данных запускается отдельно и не блокирует рендер
+try{ renderTiles(); }catch(e){}
+try{ renderFilters(); }catch(e){}
+try{ renderMasonry(); }catch(e){}
+try{ renderPrices(); }catch(e){}
+try{ renderReviews(); }catch(e){}
+try{ renderFaq(); }catch(e){}
+try{ renderPolicy(); }catch(e){}
+try{ initCookie(); }catch(e){}
+
+// Асинхронная загрузка данных из хранилища (не блокирует страницу)
+(async function loadData(){
+  try{ await loadState(); }catch(e){}
+  try{ await loadGalMeta(); }catch(e){}
+  try{ await initAuth(); }catch(e){}
+  // После загрузки данных перерисовываем с реальными данными
+  try{ renderTiles(); }catch(e){}
+  try{ renderMasonry(); }catch(e){}
+  try{ renderPrices(); }catch(e){}
+  try{ renderReviews(); }catch(e){}
+})();
+
+</script>
+</body>
+</html>
